@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<title>اتم‌شناس؛ ۱۱۸ عنصر جدول تناوبی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<style>
+:root{--bg:#071426;--bg2:#0B1930;--card:#102544;--card2:#142D4D;--fg:#eaf3ff;--mut:#9fb8d8;--bd:#25477a;--ac:#3b9bff;--ac2:#22d3ee;--glow:rgba(59,155,255,.45);--orb:#ffffff;
+--p:#38bdf8;--n:#fb923c;--e:#ff4d6d;--good:#34d399;--bad:#ff6b6b;--sh:0 1px 0 rgba(255,255,255,.08) inset,0 10px 24px rgba(2,8,20,.5),0 2px 6px rgba(2,8,20,.5);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="deep"]{--bg:#030b17;--bg2:#06142a;--card:#08172e;--card2:#0b1f3d;--bd:#17335a;--ac:#2f8bff;--glow:rgba(47,139,255,.4);--orb:#ffffff;--mut:#8fa9cc}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;color:var(--fg);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;overflow-x:hidden;
+background:radial-gradient(1200px 600px at 80% -10%,rgba(59,155,255,.18),transparent 60%),radial-gradient(900px 500px at 0% 30%,rgba(34,211,238,.08),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 40%);background-attachment:fixed;background-color:var(--bg)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1}
+svg{display:block}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{margin:max(10px,env(safe-area-inset-top,0px)) 12px 0;max-width:1000px;margin-inline:auto;padding:26px 20px 22px;text-align:center;border-radius:0 0 28px 28px;overflow:hidden;
+background:linear-gradient(160deg,#16396b 0%,#0e2a52 45%,#0a1d3b 100%);border:1px solid rgba(110,170,255,.28);border-top:0;box-shadow:var(--sh),0 20px 50px rgba(0,10,40,.5),0 0 40px rgba(59,155,255,.12)}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.1),transparent 35%);pointer-events:none}
+.hbg{position:absolute;inset-inline-start:-30px;top:50%;width:260px;height:260px;margin-top:-130px;opacity:.5;pointer-events:none}
+.hbg g{transform-origin:130px 130px;animation:spin 30s linear infinite}
+.hbg g.r{animation-duration:46s;animation-direction:reverse}
+h1{margin:0;font-size:clamp(34px,8vw,54px);font-weight:800;letter-spacing:-.5px;line-height:1.4;background:linear-gradient(180deg,#fff 10%,#9fd4ff 55%,#4cc3ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(34,160,255,.45))}
+header p{margin:0;color:#b7d3f5;font-size:clamp(13px,3.4vw,16px)}
+.tt{position:absolute;top:14px;inset-inline-end:14px;z-index:2;padding:8px 12px;font-size:13px}
+.tt span{display:none}@media(min-width:520px){.tt span{display:inline}}
+main{max-width:1000px;margin:auto;padding:16px 12px 70px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:20px;padding:16px 20px;margin:14px 0;box-shadow:var(--sh);position:relative}
+.card h2{margin:0 0 4px;font-size:19px;display:flex;gap:8px;align-items:center;color:#fff}
+.card h2 .ic{color:var(--ac2)}
+.card ul{margin:6px 0;padding-inline-start:20px}.card li::marker{color:var(--ac2)}
+input,select,button{font:inherit;color:var(--fg);border-radius:14px}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(140,195,255,.35);padding:9px 16px;font-weight:600;
+background:linear-gradient(180deg,#2b78e0,#174aa8);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 4px 0 #0c2c68,0 9px 18px rgba(0,10,40,.45);
+transition:transform .12s,box-shadow .12s,filter .2s;-webkit-tap-highlight-color:transparent}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 1px 0 #0c2c68,0 2px 6px rgba(0,10,40,.5)}
+button.sec{background:linear-gradient(180deg,#1b3a68,#122a4f);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 4px 0 #0a1b36,0 9px 18px rgba(0,10,40,.4);border-color:var(--bd)}
+button.go{background:linear-gradient(180deg,#22d3ee,#0a84c9);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 4px 0 #075a8a,0 9px 20px rgba(0,150,220,.35);color:#032038}
+button:focus-visible,input:focus-visible,select:focus-visible,.t:focus-visible,.chip:focus-visible{outline:3px solid #7be8ff;outline-offset:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px;margin:14px 0;border-radius:22px;background:rgba(16,37,68,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(110,170,255,.25);box-shadow:var(--sh),0 0 30px rgba(59,155,255,.08)}
+.sw{position:relative;flex:1 1 220px;min-width:0}
+.sw>.ic{position:absolute;top:50%;inset-inline-start:13px;margin-top:-10px;color:var(--mut);pointer-events:none}
+.sw input{width:100%;padding:11px 42px;background:#071a33;border:1px solid var(--bd);box-shadow:inset 0 3px 8px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s}
+.sw input:focus{border-color:var(--ac);box-shadow:inset 0 3px 8px rgba(0,0,0,.45),0 0 0 3px var(--glow)}
+.sw input::-webkit-search-cancel-button{display:none}
+.sw .clr{position:absolute;top:50%;inset-inline-end:6px;margin-top:-16px;padding:6px;width:32px;height:32px;border-radius:10px;box-shadow:none;background:transparent;border:0;color:var(--mut)}
+.sw .clr:hover{color:#fff;transform:none}.sw .clr:active{transform:scale(.9);box-shadow:none}
+select{padding:11px 14px;background:#0b2244;border:1px solid var(--bd);box-shadow:inset 0 2px 6px rgba(0,0,0,.4);max-width:100%}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mut);margin:6px 4px}
+.meta b{color:#fff}
+#st{color:#9fe3ff}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 8px;font-size:13px;font-weight:400;border-radius:999px;background:linear-gradient(180deg,#143059,#0e2446);border:1px solid var(--bd);box-shadow:0 3px 0 #08162c,0 6px 12px rgba(0,0,0,.3)}
+.chip i{width:12px;height:12px;border-radius:4px;box-shadow:0 0 8px currentColor}
+.chip em{font-style:normal;background:rgba(255,255,255,.1);border-radius:999px;padding:0 8px;font-size:12px;color:#fff}
+.chip.on{border-color:#7be8ff;box-shadow:0 0 0 2px rgba(123,232,255,.35),0 3px 0 #08162c;background:linear-gradient(180deg,#1d4a86,#133868)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:9px;perspective:1100px}
+.t{--c:#6aa8ff;position:relative;border-radius:14px;padding:5px 6px 6px;text-align:center;color:#eaf3ff;cursor:pointer;line-height:1.3;font-family:inherit;display:block;font-weight:400;
+border:1px solid color-mix(in srgb,var(--c) 50%,transparent);
+background:linear-gradient(150deg,color-mix(in srgb,var(--c) 26%,#16305a) 0%,#0e2342 60%,#0a1a34 100%);
+box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 -3px 6px rgba(0,0,0,.3) inset,0 4px 0 color-mix(in srgb,var(--c) 22%,#050f20),0 10px 16px rgba(0,8,24,.5);
+transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s,filter .2s;transform-style:preserve-3d;overflow:hidden;animation:rise .4s both;animation-delay:calc(var(--i,0)*7ms)}
+.t::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 0,rgba(255,255,255,.28),transparent 55%);pointer-events:none;opacity:.6}
+.t small{display:block;font-size:11px;text-align:start;color:color-mix(in srgb,var(--c) 55%,#fff)}
+.t b{display:block;font-size:24px;font-family:Arial,sans-serif;direction:ltr;color:var(--c);text-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent),0 2px 0 rgba(0,0,0,.5);line-height:1.25}
+.t span{font-size:11px;white-space:nowrap}
+@media(hover:hover){.t:hover{transform:translateY(-6px) translateZ(24px) rotateX(10deg) rotateY(-7deg) scale(1.08);z-index:2;filter:brightness(1.15);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 4px 0 color-mix(in srgb,var(--c) 30%,#050f20),0 18px 28px rgba(0,8,24,.65),0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}}
+.t:active{transform:translateY(2px) scale(.96);transition-duration:.08s}
+.t.sel{box-shadow:0 0 0 2px #fff,0 0 26px color-mix(in srgb,var(--c) 80%,transparent),0 4px 0 color-mix(in srgb,var(--c) 30%,#050f20);animation:pick .45s}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:var(--mut)}
+dialog{border:1px solid rgba(110,170,255,.35);border-radius:26px;background:linear-gradient(165deg,rgba(21,46,86,.97),rgba(8,20,40,.98));color:var(--fg);width:min(640px,96vw);max-height:94vh;padding:0;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 50px rgba(59,155,255,.2);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(2,8,20,.82);backdrop-filter:blur(7px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.9,.3,1.15)}
+dialog.out{animation:pout .2s forwards}
+.dh{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;gap:8px;background:rgba(10,24,48,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.dh b{display:flex;align-items:center;gap:8px;font-size:17px}.dh b .ic{color:var(--ac2)}
+.dh button{padding:7px 12px;font-size:14px}
+.big{display:flex;align-items:center;gap:16px;padding:18px 16px 6px}
+.sym{--c:#6aa8ff;font:800 54px Arial,sans-serif;width:112px;height:112px;border-radius:24px;display:grid;place-items:center;direction:ltr;flex:none;color:var(--c);
+background:linear-gradient(145deg,color-mix(in srgb,var(--c) 35%,#1a3a6c),#0b1c38);border:1px solid color-mix(in srgb,var(--c) 65%,transparent);
+text-shadow:0 0 22px var(--c),0 4px 0 rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 -6px 14px rgba(0,0,0,.35) inset,0 8px 0 color-mix(in srgb,var(--c) 20%,#030a16),0 18px 30px rgba(0,0,0,.55),0 0 30px color-mix(in srgb,var(--c) 40%,transparent);transform:rotateX(8deg) rotateY(-8deg)}
+.sym.sm{width:84px;height:84px;font-size:40px;border-radius:20px}
+.big h2{margin:0;font-size:28px;line-height:1.4}
+.big .sub{color:var(--mut);font-size:14px}
+.cat-tag{display:inline-block;margin-top:4px;padding:1px 12px;border-radius:999px;font-size:12.5px;color:#06182e;background:var(--c,#6aa8ff);font-weight:600}
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;padding:12px 16px}
+.cnt div{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:16px;text-align:center;padding:8px 6px;font-size:13px;color:var(--mut);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 4px 0 #061226,0 10px 16px rgba(0,0,0,.35)}
+.cnt b{display:block;font-size:26px;color:#fff;line-height:1.5}
+.cnt .p b{color:var(--p)}.cnt .n b{color:var(--n)}.cnt .e b{color:var(--e)}
+
+/* شبیه‌ساز سه‌بعدی اتم */
+.atom3d-wrap{position:relative;margin:8px 16px;border-radius:24px;overflow:hidden;
+background:radial-gradient(circle at 50% 45%,#0f2d5e 0%,#071733 55%,#030a18 100%);
+border:1px solid rgba(56,189,248,.35);
+box-shadow:inset 0 0 50px rgba(0,0,0,.8),0 12px 30px rgba(0,0,0,.55),0 0 25px rgba(34,211,238,.12);
+touch-action:none;user-select:none;-webkit-user-select:none}
+.atom3d-canvas{display:block;width:100%;height:340px;cursor:grab}
+.atom3d-canvas:active{cursor:grabbing}
+.atom3d-hud-top{position:absolute;top:10px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:8px;z-index:2}
+.atom3d-badge{font-size:11.5px;color:#bce8ff;background:rgba(6,20,44,.72);backdrop-filter:blur(8px);padding:3px 10px;border-radius:999px;border:1px solid rgba(56,189,248,.3);display:inline-flex;align-items:center;gap:5px}
+.atom3d-ctrls{display:flex;gap:6px;pointer-events:auto}
+.atom3d-btn{padding:5px 10px;font-size:12px;border-radius:10px;background:rgba(13,37,74,.82);backdrop-filter:blur(8px);border:1px solid rgba(110,170,255,.35);color:#eaf3ff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.atom3d-btn:hover{background:rgba(28,69,130,.95);transform:translateY(-1px)}
+.atom3d-btn:active{transform:translateY(1px)}
+.atom3d-hud-bot{position:absolute;bottom:8px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-size:11px;color:rgba(180,215,255,.75);z-index:2}
+@media(max-width:560px){.atom3d-canvas{height:295px}}
+
+.atom{margin:6px 16px;padding:12px;border-radius:24px;background:radial-gradient(circle at 50% 50%,#12356a 0%,#0a1c3a 55%,#050f20 100%);border:1px solid var(--bd);box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.4)}
+.atom svg{margin:auto;max-width:300px;width:100%;height:auto}
+.leg2{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);text-align:center;padding:6px 16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;box-shadow:0 0 8px currentColor}
+.txt{margin:10px 16px 18px;padding:12px 16px;border-radius:18px;background:rgba(16,37,68,.7);border:1px solid var(--bd);box-shadow:var(--sh)}
+.txt h3{margin:0 0 2px;font-size:17px;color:#9fe3ff}
+.txt p{margin:0;font-size:15px;line-height:2}
+.qh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px 0}
+.pill{padding:2px 12px;border-radius:999px;background:rgba(59,155,255,.15);border:1px solid var(--bd);font-size:13px;color:#cfe5ff}
+.pill b{color:#fff}
+.pb{height:6px;border-radius:6px;background:#06142a;margin:10px 16px 0;overflow:hidden;box-shadow:inset 0 1px 3px #000}
+.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .5s;box-shadow:0 0 10px var(--ac2)}
+.qb2{padding:6px 16px 16px}
+.qr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;padding:6px 8px 6px 12px;border-radius:16px;border:1px solid var(--bd);background:rgba(10,26,52,.6);transition:border-color .3s,background .3s,box-shadow .3s}
+.qr label{display:flex;align-items:center;gap:6px}
+.qr input{width:104px;text-align:center;font-size:19px;padding:6px;background:#06152b;border:1px solid var(--bd);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.qr em{font-style:normal;min-width:96px;font-size:14px}
+.qr.good{border-color:var(--good);background:rgba(52,211,153,.12);box-shadow:0 0 18px rgba(52,211,153,.3)}
+.qr.wrong{border-color:var(--bad);background:rgba(255,107,107,.12);box-shadow:0 0 18px rgba(255,107,107,.3);animation:shake .4s}
+.ok{color:var(--good);display:inline-flex;gap:4px;align-items:center}.bad{color:var(--bad);display:inline-flex;gap:4px;align-items:center}
+.ok .ic,.bad .ic{width:18px;height:18px}
+.acts{display:flex;gap:10px}.acts button{flex:1}
+#rs .card{margin:12px 0 0;animation:pop .4s;background:linear-gradient(160deg,var(--card2),var(--card))}
+#rs .card.win{border-color:var(--good);box-shadow:0 0 28px rgba(52,211,153,.25),var(--sh)}
+#rs .card.lose{border-color:var(--bad);box-shadow:0 0 28px rgba(255,107,107,.2),var(--sh)}
+#rs svg{max-width:240px;margin:8px auto 0}
+footer{text-align:center;max-width:1000px;margin:10px auto 30px;padding:14px 16px;color:var(--mut);font-size:14px;border-top:1px solid var(--bd)}
+footer b{color:#fff}
+.note{color:var(--mut);font-size:12.5px;margin:12px 4px}
+#top{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-start:16px;z-index:20;width:48px;height:48px;padding:0;border-radius:16px;opacity:0;visibility:hidden;transform:translateY(14px)}
+#top.on{opacity:1;visibility:visible;transform:none}
+#top.on:hover{transform:translateY(-2px)}#top.on:active{transform:translateY(3px)}
+#ld{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .5s,visibility .5s}
+#ld.off{opacity:0;visibility:hidden}
+.ldw{text-align:center;color:#9fe3ff;font-weight:600}
+.ldw svg{width:110px;height:110px;margin:0 auto 8px;filter:drop-shadow(0 0 16px rgba(34,211,238,.6))}
+.ldw g{transform-origin:50px 50px;animation:spin 1.6s linear infinite}.ldw g.r{animation-duration:2.6s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes pick{50%{transform:scale(1.14)}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94) rotateX(6deg)}to{opacity:1;transform:none}}
+@keyframes pout{to{opacity:0;transform:translateY(12px) scale(.95)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.o{transform-origin:150px 150px;animation:spin linear infinite}
+@media(max-width:560px){.big{gap:12px}.sym{width:92px;height:92px;font-size:44px}.big h2{font-size:23px}.grid{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:7px}.t b{font-size:21px}.t span{font-size:10px}.bar>*{flex:1 1 100%}.bar button{width:100%}.qr em{min-width:70px;font-size:13px}.dh button{padding:7px 10px}header{border-radius:0 0 22px 22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#fx{display:none}}
+</style>
+</head>
+<body>
+<div id="ld" role="status" aria-label="در حال بارگذاری"><div class="ldw"><svg viewBox="0 0 100 100" aria-hidden="true"><g><ellipse cx="50" cy="50" rx="44" ry="16" fill="none" stroke="#4cb2ff" stroke-width="1.6"/><circle cx="94" cy="50" r="4" fill="#7be8ff"/></g><g class="r"><ellipse cx="50" cy="50" rx="44" ry="16" fill="none" stroke="#4cb2ff" stroke-width="1.6" transform="rotate(60 50 50)"/><circle cx="72" cy="88" r="4" fill="#7be8ff"/></g><circle cx="50" cy="50" r="7" fill="#3b9bff"/></svg>در حال آماده‌سازی</div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header>
+<svg class="hbg" viewBox="0 0 260 260" aria-hidden="true"><g><ellipse cx="130" cy="130" rx="120" ry="42" fill="none" stroke="#7bc4ff" stroke-width="1.4"/><circle cx="250" cy="130" r="6" fill="#bfeaff"/></g><g class="r"><ellipse cx="130" cy="130" rx="120" ry="42" fill="none" stroke="#7bc4ff" stroke-width="1.4" transform="rotate(60 130 130)"/><circle cx="70" cy="26" r="6" fill="#bfeaff"/></g><g><ellipse cx="130" cy="130" rx="120" ry="42" fill="none" stroke="#7bc4ff" stroke-width="1.4" transform="rotate(120 130 130)"/><circle cx="70" cy="234" r="6" fill="#bfeaff"/></g><circle cx="130" cy="130" r="12" fill="#5cc8ff"/></svg>
+<button class="sec tt" id="th" aria-label="تغییر تم"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg><span id="thl">آبی تیره‌تر</span></button>
+<h1>اتم‌شناس</h1><p>آشنایی با ۱۱۸ عنصر جدول تناوبی (مندلیف)</p>
+</header>
+<main>
+<div class="card">
+<h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>اتم چیست؟</h2>
+<ul>
+<li>اتم از سه ذره ساخته شده است: <b>پروتون (+)</b> با جرم ۱ amu، <b>نوترون (بی‌بار)</b> با جرم ۱ amu و <b>الکترون (−)</b> با جرمی بسیار کوچک (تقریباً صفر).</li>
+<li>همه‌ی این ذره‌ها از ذره‌های ریزتری به نام کوارک ساخته شده‌اند.</li>
+<li>پروتون و نوترون درون هسته‌اند و الکترون‌ها در لایه‌هایی دور هسته می‌چرخند.</li>
+<li>amu یکای اندازه‌گیری جرم در مقیاس اتمی و مولکولی است.</li>
+<li>در اتم خنثی، تعداد الکترون‌ها و پروتون‌ها یکسان است.</li>
+<li>در اتم‌های پایدار، تعداد نوترون‌ها برابر یا بیشتر از پروتون‌هاست؛ اگر کمتر باشد، هسته ناپایدار است و از بین می‌رود.</li>
+<li>اندازه‌ی اتم‌های مختلف با هم متفاوت است.</li>
+</ul>
+</div>
+<div class="bar" role="search">
+<div class="sw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="جست‌وجو: نام، نماد یا شماره اتمی (مثلاً آهن، Fe یا 26)" aria-label="جست‌وجو" autocomplete="off"><button class="clr" id="qc0" aria-label="پاک‌کردن جست‌وجو" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<select id="f" aria-label="دسته"><option value="">همه‌ی دسته‌ها</option></select>
+<button class="sec" id="rf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>بازنشانی</button>
+<button class="go" id="qb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>شروع آزمون</button>
+</div>
+<div class="leg" id="leg"></div>
+<div class="meta"><span aria-live="polite">تعداد عناصر پیدا شده: <b id="cn">۱۱۸</b> از ۱۱۸</span><span id="st">عنصری انتخاب نشده است</span></div>
+<div class="grid" id="g"></div>
+<p class="note">نکته: تعداد نوترون‌ها برای پایدارترین یا فراوان‌ترین ایزوتوپ نوشته شده و ممکن است در ایزوتوپ‌های دیگر فرق کند. مدل‌های نمایشی جهت تصویرسازی آموزشی طراحی شده‌اند و بیانگر مقیاس واقعی اندازه هسته و مدارها نیستند.</p>
+</main>
+<footer>سازنده <b>محمد داوری</b> از استان هرمزگان، شهرستان بندرعباس<br>مرکز پرورش استعدادهای درخشان شهید حقانی (دوره اول متوسطه)</footer>
+<button id="top" aria-label="بازگشت به بالای صفحه"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+<dialog id="d" aria-label="جزئیات عنصر"><div id="dc"></div></dialog>
+<dialog id="qd" aria-label="آزمون اتم"><div id="qc"></div></dialog>
+<script>
+const NM="هیدروژن,هلیوم,لیتیم,برلیم,بور,کربن,نیتروژن,اکسیژن,فلوئور,نئون,سدیم,منیزیم,آلومینیوم,سیلیسیم,فسفر,گوگرد,کلر,آرگون,پتاسیم,کلسیم,اسکاندیم,تیتانیوم,وانادیم,کروم,منگنز,آهن,کبالت,نیکل,مس,روی,گالیم,ژرمانیوم,آرسنیک,سلنیوم,برم,کریپتون,روبیدیوم,استرانسیم,ایتریم,زیرکونیم,نیوبیم,مولیبدن,تکنسیم,روتنیم,رودیم,پالادیم,نقره,کادمیوم,ایندیم,قلع,آنتیموان,تلوریم,ید,زنون,سزیم,باریم,لانتان,سریم,پرازئودیمیم,نئودیمیم,پرومتیوم,ساماریم,یوروپیم,گادولینیم,تربیوم,دیسپروزیم,هولمیوم,اربیوم,تولیوم,ایتربیوم,لوتتیم,هافنیم,تانتال,تنگستن,رنیوم,اسمیم,ایریدیم,پلاتین,طلا,جیوه,تالیم,سرب,بیسموت,پولونیم,استاتین,رادون,فرانسیم,رادیم,اکتینیم,توریم,پروتاکتینیم,اورانیوم,نپتونیم,پلوتونیم,آمریسیم,کوریم,برکلیم,کالیفرنیم,اینشتینیم,فرمیم,مندلفیم,نوبلیم,لارنسیم,رادرفوردیم,دوبنیم,سیبورگیم,بوریم,هاسیم,مایتنریم,دارمشتادیم,رونتگنیم,کوپرنیسیم,نیهونیم,فلروویم,مسکوویم,لیورموریم,تنسین,اوگانسون".split(",");
+const SY="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const MS=[1,4,7,9,11,12,14,16,19,20,23,24,27,28,31,32,35,40,39,40,45,48,51,52,55,56,59,58,63,64,69,74,75,80,79,84,85,88,89,90,93,98,98,102,103,106,107,114,115,120,121,130,127,132,133,138,139,140,141,142,145,152,153,158,159,164,165,166,169,174,175,180,181,184,187,192,193,195,197,202,205,208,209,209,210,222,223,226,227,232,231,238,237,244,243,247,247,251,252,257,258,259,266,267,268,269,270,270,278,281,282,285,286,289,289,293,294,294];
+const CATS={alk:["فلزات قلیایی","#38bdf8","فلزات قلیایی نرم، براق و بسیار واکنش‌پذیرند و با آب شدیداً واکنش می‌دهند. در طبیعت به‌صورت آزاد یافت نمی‌شوند."],
+ear:["فلزات قلیایی خاکی","#22d3ee","فلزات قلیایی خاکی از قلیایی‌ها سخت‌تر و کمتر واکنش‌پذیرند. با آب واکنش می‌دهند و معمولاً در ترکیب با سایر عناصر در سنگ‌ها یافت می‌شوند."],
+trn:["فلزات واسطه","#6aa8ff","فلزات واسطه سخت، براق و چگالند، گرما و برق را خوب هدایت می‌کنند و ترکیب‌های رنگی می‌سازند."],
+bas:["فلزات پایه","#2dd4bf","فلزات پایه نرم‌تر از فلزات واسطه‌اند و نقطه‌ی ذوب کمتری دارند. رسانای خوب گرما و برق‌اند."],
+met:["شبه‌فلزات","#a5f3fc","شبه‌فلزها هم ویژگی‌های فلزها و هم ویژگی‌های نافلزها را دارند. به همین دلیل نیمه‌رسانا هستند و در ساخت تراشه‌ها کاربرد دارند."],
+non:["نافلزات","#86efac","نافلزها معمولاً رسانای ضعیف گرما و برق‌اند و جامدهای آن‌ها شکننده است. بسیاری از آن‌ها برای حیات لازم‌اند."],
+hal:["هالوژن‌ها","#fde047","هالوژن‌ها نافلزاتی بسیار واکنش‌پذیرند. با فلزها نمک می‌سازند (هالوژن یعنی «نمک‌ساز»)."],
+nob:["گازهای نجیب","#fb923c","گازهای نجیب تک‌اتمی، بی‌رنگ و تقریباً بی‌واکنش‌اند، چون لایه‌ی آخرشان پر است."],
+lan:["لانتانیدها","#cbd5e1","لانتانیدها فلزهای نقره‌ای‌رنگ و نسبتاً نرم‌اند و در آهنربا، نمایشگر و لیزر کاربرد دارند."],
+act:["اکتینیدها","#f87171","اکتینیدها همگی پرتوزا (رادیواکتیو) هستند و هسته‌ی ناپایدار دارند."]};
+const cat=z=>[9,17,35,53,85,117].includes(z)?"hal":[2,10,18,36,54,86,118].includes(z)?"nob":[1,6,7,8,15,16,34].includes(z)?"non":[5,14,32,33,51,52].includes(z)?"met":[3,11,19,37,55,87].includes(z)?"alk":[4,12,20,38,56,88].includes(z)?"ear":[13,31,49,50,81,82,83,84,113,114,115,116].includes(z)?"bas":(z>=57&&z<=71)?"lan":(z>=89&&z<=103)?"act":"trn";
+const FACT={1:"سبک‌ترین و فراوان‌ترین عنصر جهان است و سوخت خورشید و ستاره‌ها. ساده‌ترین اتم است و نوترون ندارد.",2:"گازی سبک‌تر از هواست و برای پر کردن بالن و بادکنک به کار می‌رود. صدای آدم را بامزه می‌کند!",3:"سبک‌ترین فلز است و در باتری گوشی و لپ‌تاپ استفاده می‌شود.",4:"فلزی سبک و سخت که در آلیاژهای مقاوم به کار می‌رود.",5:"در شیشه‌های مقاوم در برابر حرارت و مواد پاک‌کننده وجود دارد.",6:"پایه‌ی همه‌ی موجودات زنده است. الماس و گرافیت (نوک مداد) هر دو کربن‌اند، ولی چیدمان اتم‌هایشان فرق دارد.",7:"حدود ۷۸٪ هوا را تشکیل می‌دهد و در کود شیمیایی برای رشد گیاه استفاده می‌شود.",8:"برای تنفس و سوختن لازم است و حدود ۲۱٪ هوا را می‌سازد.",9:"در خمیردندان برای محافظت از مینای دندان به کار می‌رود.",10:"در تابلوهای نئونی نور قرمز-نارنجی تولید می‌کند.",11:"فلزی نرم که با چاقو بریده می‌شود. نمک خوراکی از ترکیب سدیم و کلر ساخته می‌شود.",12:"در کلروفیل (ماده‌ی سبز برگ‌ها) وجود دارد و با نور سفید و درخشان می‌سوزد.",13:"فلزی سبک که در قوطی نوشابه، فویل و بدنه‌ی هواپیما استفاده می‌شود.",14:"ماده‌ی اصلی شن و ماسه و شیشه است و در ساخت تراشه‌های کامپیوتر به کار می‌رود.",15:"در سر کبریت و در DNA موجودات زنده وجود دارد.",16:"جامد زردرنگی است و بوی تخم‌مرغ گندیده از ترکیباتش می‌آید.",17:"گازی زرد-سبز و سمی است. برای ضدعفونی آب استخر و آب آشامیدنی به کار می‌رود.",18:"گاز بی‌اثری که درون لامپ‌های رشته‌ای می‌گذارند.",19:"در موز و سیب‌زمینی هست و برای کار عضله‌ها و اعصاب لازم است.",20:"در استخوان، دندان و پوسته‌ی صدف و تخم‌مرغ وجود دارد.",22:"فلزی سبک و بسیار محکم که در مفصل مصنوعی و هواپیما استفاده می‌شود.",24:"فلزی براق که برای آبکاری و ساخت فولاد زنگ‌نزن به کار می‌رود.",25:"برای محکم‌تر کردن فولاد استفاده می‌شود.",26:"فلز اصلی ساختمان و ماشین است و در هموگلوبین خون هم وجود دارد. در مجاورت هوا و آب زنگ می‌زند.",27:"در آهنربا و رنگ آبی سرامیک و شیشه استفاده می‌شود.",28:"در سکه و باتری استفاده می‌شود.",29:"گرما و برق را خیلی خوب هدایت می‌کند و در سیم‌کشی به کار می‌رود.",30:"برای پوشاندن آهن و جلوگیری از زنگ‌زدن (گالوانیزه) استفاده می‌شود.",35:"یکی از دو عنصری است که در دمای اتاق مایع است؛ مایعی قهوه‌ای-قرمز و بدبو.",47:"بهترین رسانای برق و گرما است و در زیورآلات به کار می‌رود.",50:"در حلبی (قوطی کنسرو) استفاده می‌شود.",53:"برای ضدعفونی زخم و کار غده‌ی تیروئید لازم است؛ در نمک یددار هست.",74:"بالاترین نقطه‌ی ذوب را بین فلزها دارد و در رشته‌ی لامپ استفاده می‌شد.",78:"فلزی گران‌بها که در اگزوز خودرو و جواهر به کار می‌رود.",79:"فلزی زردرنگ که زنگ نمی‌زند و در جواهر و الکترونیک استفاده می‌شود.",80:"تنها فلزی است که در دمای اتاق مایع است. بسیار سمی است.",82:"فلزی سنگین و سمی که در باتری خودرو به کار می‌رفت.",86:"گازی پرتوزا که از سنگ‌های زمین بیرون می‌آید.",92:"سوخت نیروگاه‌های هسته‌ای است.",94:"در راکتورهای هسته‌ای ساخته می‌شود.",118:"سنگین‌ترین عنصر شناخته‌شده است و فقط در آزمایشگاه ساخته می‌شود."};
+const ORD=[[1,2],[2,2],[2,6],[3,2],[3,6],[4,2],[3,10],[4,6],[5,2],[4,10],[5,6],[6,2],[4,14],[5,10],[6,6],[7,2],[5,14],[6,10],[7,6]];
+function shells(z){const s=[];let r=z;for(const[n,c]of ORD){if(r<=0)break;const k=Math.min(c,r);s[n-1]=(s[n-1]||0)+k;r-=k}return s.map(x=>x||0)}
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const E=NM.map((name,i)=>{const z=i+1;return{z,name,sym:SY[i],a:MS[i],n:MS[i]-z,c:cat(z),sh:shells(z)}});
+
+/* SVG دوبعدی برای بخش بازخورد آزمون */
+function svg0(e){const k=e.sh.length,tot=e.z+e.n,show=Math.min(tot,45),pc=Math.round(show*e.z/tot);let h='<svg viewBox="0 0 300 300" role="img" aria-label="شکل اتم '+e.name+'"><defs><radialGradient id="@E@" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ff4d6d"/><stop offset="1" stop-color="#9f1239"/></radialGradient><radialGradient id="@N@"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".3" stop-color="#5cc8ff" stop-opacity=".55"/><stop offset="1" stop-color="#2f8bff" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="52" fill="url(#@N@)"/>';
+const R=[];for(let i=0;i<k;i++)R.push(k==1?70:50+i*(98/(k-1)));
+R.forEach((r,i)=>{h+='<circle cx="150" cy="150" r="'+r+'" fill="none" stroke="var(--orb)" stroke-opacity=".75" stroke-width="1.3"/>'});
+R.forEach((r,i)=>{const m=e.sh[i];h+='<g class="o" style="animation-duration:'+(14+i*7)+'s'+(i%2?';animation-direction:reverse':'')+'">';for(let j=0;j<m;j++){const a=2*Math.PI*j/m;h+='<circle cx="'+(150+r*Math.cos(a)).toFixed(1)+'" cy="'+(150+r*Math.sin(a)).toFixed(1)+'" r="5.5" fill="url(#@E@)" stroke="#ffc2d1" stroke-opacity=".7" stroke-width=".8"/>'}h+='</g>'});
+const d=Math.max(3.2,Math.min(7,34/Math.sqrt(show)));
+for(let i=0;i<show;i++){const r=d*1.15*Math.sqrt(i+.5),a=i*2.39996,p=(i*7)%show<pc;h+='<circle cx="'+(150+r*Math.cos(a)).toFixed(1)+'" cy="'+(150+r*Math.sin(a)).toFixed(1)+'" r="'+d+'" fill="'+(p?"var(--p)":"var(--n)")+'" stroke="#fff6" stroke-width=".6"/>'}
+return h+'</svg>'}
+let SID=0;function svg(e){const k="g"+(++SID);return svg0(e).split("@E@").join(k+"e").split("@N@").join(k+"n")}
+
+/* =========================================================================
+   شبیه‌ساز اتم فوق‌واقع‌گرایانه سه‌بعدی (Ultra Realistic 3D Atom Simulator)
+   پروتون: آبی | نوترون: نارنجی | الکترون: قرمز | مدارها: سفید
+   ========================================================================= */
+const Atom3D = (() => {
+  let rafId = null;
+  let cleanupFn = null;
+
+  function stop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    if (cleanupFn) {
+      cleanupFn();
+      cleanupFn = null;
+    }
+  }
+
+  function createGlowTexture(innerColor, midColor, outerColor) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, innerColor);
+    g.addColorStop(0.35, midColor);
+    g.addColorStop(1, outerColor);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    return c;
+  }
+
+  function buildNucleusData(e) {
+    const total = e.z + e.n;
+    const maxDisplay = window.innerWidth < 600 ? 64 : 96;
+    const count = Math.min(total, maxDisplay);
+    const isClustered = total > maxDisplay;
+    const protonCount = count === 1 ? 1 : Math.max(1, Math.round(count * (e.z / total)));
+
+    const types = [];
+    let pLeft = protonCount, nLeft = count - protonCount;
+    for (let i = 0; i < count; i++) {
+      if (pLeft > 0 && (nLeft === 0 || (i * e.z) % total < e.z)) {
+        types.push('p'); pLeft--;
+      } else if (nLeft > 0) {
+        types.push('n'); nLeft--;
+      } else {
+        types.push('p'); pLeft--;
+      }
+    }
+
+    const radius = count === 1 ? 0.34 : Math.max(0.18, Math.min(0.30, 0.72 / Math.cbrt(count)));
+    const particles = [];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    for (let i = 0; i < count; i++) {
+      if (count === 1) {
+        particles.push({ x: 0, y: 0, z: 0, type: 'p', r: radius });
+        break;
+      }
+      const t = (i + 0.5) / count;
+      const shellR = Math.cbrt(t) * (radius * Math.cbrt(count) * 0.92);
+      const phi = i * goldenAngle;
+      const theta = Math.acos(1 - 2 * ((i * 0.61803398875) % 1));
+      const x = shellR * Math.sin(theta) * Math.cos(phi);
+      const yy = shellR * Math.sin(theta) * Math.sin(phi);
+      const zz = shellR * Math.cos(theta);
+      particles.push({ x, y: yy, z: zz, type: types[i], r: radius });
+    }
+    return { particles, isClustered, total, count };
+  }
+
+  function getOrbitConfigs(shellsArr) {
+    const k = shellsArr.length;
+    const configs = [];
+    for (let i = 0; i < k; i++) {
+      const r = k === 1 ? 2.25 : 1.55 + i * (2.35 / Math.max(1, k - 1));
+      const tiltX = (i === 0 && k === 1) ? 0.42 : ((i * 58 + 28) % 180) * (Math.PI / 180);
+      const tiltY = ((i * 115 + 15) % 180) * (Math.PI / 180);
+      const tiltZ = ((i * 42) % 180) * (Math.PI / 180);
+      const speed = (1.15 - i * 0.11) * (i % 2 === 0 ? 1 : -1);
+      configs.push({
+        radius: r,
+        electrons: shellsArr[i],
+        tiltX,
+        tiltY,
+        tiltZ,
+        speed: Math.max(0.35, Math.abs(speed)) * Math.sign(speed || 1)
+      });
+    }
+    return configs;
+  }
+
+  function mount(container, element, opts = {}) {
+    stop();
+    const { onStats } = opts;
+    const nucData = buildNucleusData(element);
+    const orbitConfigs = getOrbitConfigs(element.sh);
+    if (onStats) onStats(nucData);
+
+    const canvas = container.querySelector('canvas');
+    let paused = RM;
+    let targetRotX = 0.28, targetRotY = -0.35;
+    let curRotX = 0.28, curRotY = -0.35;
+    let targetZoom = 1.0, curZoom = 1.0;
+
+    let isDragging = false, lastX = 0, lastY = 0, pinchDist = 0;
+
+    const onPointerDown = (ev) => {
+      if (ev.touches && ev.touches.length === 2) {
+        pinchDist = Math.hypot(
+          ev.touches[0].clientX - ev.touches[1].clientX,
+          ev.touches[0].clientY - ev.touches[1].clientY
+        );
+        return;
+      }
+      isDragging = true;
+      const pt = ev.touches ? ev.touches[0] : ev;
+      lastX = pt.clientX;
+      lastY = pt.clientY;
+    };
+
+    const onPointerMove = (ev) => {
+      if (ev.touches && ev.touches.length === 2) {
+        ev.preventDefault();
+        const d = Math.hypot(
+          ev.touches[0].clientX - ev.touches[1].clientX,
+          ev.touches[0].clientY - ev.touches[1].clientY
+        );
+        if (pinchDist > 0) {
+          targetZoom = Math.max(0.55, Math.min(2.3, targetZoom * (d / pinchDist)));
+        }
+        pinchDist = d;
+        return;
+      }
+      if (!isDragging) return;
+      if (ev.cancelable) ev.preventDefault();
+      const pt = ev.touches ? ev.touches[0] : ev;
+      const dx = pt.clientX - lastX;
+      const dy = pt.clientY - lastY;
+      lastX = pt.clientX;
+      lastY = pt.clientY;
+      targetRotY += dx * 0.0085;
+      targetRotX = Math.max(-1.45, Math.min(1.45, targetRotX + dy * 0.0085));
+    };
+
+    const onPointerUp = () => {
+      isDragging = false;
+      pinchDist = 0;
+    };
+
+    const onWheel = (ev) => {
+      ev.preventDefault();
+      const factor = ev.deltaY > 0 ? 0.92 : 1.08;
+      targetZoom = Math.max(0.55, Math.min(2.3, targetZoom * factor));
+    };
+
+    canvas.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('mousemove', onPointerMove);
+    window.addEventListener('mouseup', onPointerUp);
+    canvas.addEventListener('touchstart', onPointerDown, { passive: false });
+    canvas.addEventListener('touchmove', onPointerMove, { passive: false });
+    canvas.addEventListener('touchend', onPointerUp);
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+
+    const baseCleanup = () => {
+      canvas.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('mousemove', onPointerMove);
+      window.removeEventListener('mouseup', onPointerUp);
+      canvas.removeEventListener('touchstart', onPointerDown);
+      canvas.removeEventListener('touchmove', onPointerMove);
+      canvas.removeEventListener('touchend', onPointerUp);
+      canvas.removeEventListener('wheel', onWheel);
+    };
+
+    let useWebGL = false;
+    try {
+      const testCanvas = document.createElement('canvas');
+      useWebGL = !!(window.THREE && (testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl')));
+    } catch (err) {
+      useWebGL = false;
+    }
+
+    if (useWebGL) {
+      initThreeJS();
+    } else {
+      initCanvas3DFallback();
+    }
+
+    /* -------------------------------------------------------------------
+       مسیر ۱: Three.js و WebGL
+       ------------------------------------------------------------------- */
+    function initThreeJS() {
+      const w = canvas.clientWidth || 540;
+      const h = canvas.clientHeight || 340;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+      const baseCamZ = orbitConfigs.length > 4 ? 10.2 : 8.6;
+      camera.position.set(0, 0, baseCamZ);
+
+      // نورپردازی سینمایی
+      const ambientLight = new THREE.AmbientLight(0x1e3a6e, 1.15);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
+      keyLight.position.set(5, 7, 6);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.4);
+      rimLight.position.set(-6, -4, -5);
+      scene.add(rimLight);
+
+      const coreLight = new THREE.PointLight(0x38bdf8, 3.0, 12);
+      coreLight.position.set(0, 0, 0);
+      scene.add(coreLight);
+
+      const atomGroup = new THREE.Group();
+      scene.add(atomGroup);
+
+      // هاله آبی ملایم از مرکز هسته
+      const nucGlowTex = new THREE.CanvasTexture(
+        createGlowTexture('rgba(186,230,253,0.9)', 'rgba(56,189,248,0.38)', 'rgba(7,20,38,0)')
+      );
+      const nucSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: nucGlowTex,
+        blending: THREE.AdditiveBlending,
+        transparent: true,
+        depthWrite: false
+      }));
+      nucSprite.scale.set(3.4, 3.4, 1);
+      atomGroup.add(nucSprite);
+
+      // هسته سه‌بعدی
+      const nucleusGroup = new THREE.Group();
+      atomGroup.add(nucleusGroup);
+
+      const segs = nucData.count > 50 ? 18 : 26;
+      const sphereGeo = new THREE.SphereGeometry(1, segs, segs);
+
+      // پروتون: آبی درخشان
+      const protonMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        emissive: 0x0284c7,
+        emissiveIntensity: 0.55,
+        roughness: 0.22,
+        metalness: 0.15
+      });
+
+      // نوترون: نارنجی واقعی با سایه و عمق
+      const neutronMat = new THREE.MeshStandardMaterial({
+        color: 0xfb923c,
+        emissive: 0xc2410c,
+        emissiveIntensity: 0.42,
+        roughness: 0.28,
+        metalness: 0.2
+      });
+
+      nucData.particles.forEach(p => {
+        const mesh = new THREE.Mesh(sphereGeo, p.type === 'p' ? protonMat : neutronMat);
+        mesh.position.set(p.x, p.y, p.z);
+        mesh.scale.setScalar(p.r);
+        nucleusGroup.add(mesh);
+      });
+
+      // الکترون: قرمز نئونی درخشان + مدارهای سفید
+      const eGlowTex = new THREE.CanvasTexture(
+        createGlowTexture('rgba(255,235,238,1)', 'rgba(255,77,109,0.75)', 'rgba(255,77,109,0)')
+      );
+      const electronGeo = new THREE.SphereGeometry(0.115, 16, 16);
+      const electronMat = new THREE.MeshBasicMaterial({ color: 0xffccd5 });
+
+      const orbitSystems = [];
+      orbitConfigs.forEach(cfg => {
+        const orbitHolder = new THREE.Group();
+        orbitHolder.rotation.set(cfg.tiltX, cfg.tiltY, cfg.tiltZ);
+        atomGroup.add(orbitHolder);
+
+        // خط اصلی مدار الکترونی (سفید)
+        const torusGeo = new THREE.TorusGeometry(cfg.radius, 0.014, 12, 110);
+        const torusMat = new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.68,
+          blending: THREE.AdditiveBlending
+        });
+        orbitHolder.add(new THREE.Mesh(torusGeo, torusMat));
+
+        // هاله سفید ملایم اطراف خط مدار
+        const haloGeo = new THREE.TorusGeometry(cfg.radius, 0.035, 8, 90);
+        const haloMat = new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.18,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        orbitHolder.add(new THREE.Mesh(haloGeo, haloMat));
+
+        const electrons = [];
+        for (let j = 0; j < cfg.electrons; j++) {
+          const eGroup = new THREE.Group();
+          const eMesh = new THREE.Mesh(electronGeo, electronMat);
+          eGroup.add(eMesh);
+
+          const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: eGlowTex,
+            blending: THREE.AdditiveBlending,
+            transparent: true,
+            depthWrite: false
+          }));
+          sprite.scale.set(0.72, 0.72, 1);
+          eGroup.add(sprite);
+
+          const angle = (Math.PI * 2 * j) / cfg.electrons;
+          eGroup.position.set(Math.cos(angle) * cfg.radius, Math.sin(angle) * cfg.radius, 0);
+          orbitHolder.add(eGroup);
+          electrons.push({ obj: eGroup, angle });
+        }
+        orbitSystems.push({ radius: cfg.radius, speed: cfg.speed, electrons });
+      });
+
+      // ذرات نورانی ظریف در پس‌زمینه فضا
+      const dustCount = 75;
+      const dustPos = new Float32Array(dustCount * 3);
+      for (let i = 0; i < dustCount; i++) {
+        const r = 2.5 + Math.random() * 4.5;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        dustPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+        dustPos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+        dustPos[i * 3 + 2] = r * Math.cos(ph);
+      }
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+      const dustMat = new THREE.PointsMaterial({
+        color: 0x93c5fd,
+        size: 0.06,
+        transparent: true,
+        opacity: 0.5,
+        blending: THREE.AdditiveBlending
+      });
+      const dustPoints = new THREE.Points(dustGeo, dustMat);
+      scene.add(dustPoints);
+
+      const onResize = () => {
+        if (!canvas.isConnected) return;
+        const nw = canvas.clientWidth || 540;
+        const nh = canvas.clientHeight || 340;
+        camera.aspect = nw / nh;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh, false);
+      };
+      window.addEventListener('resize', onResize);
+
+      let lastTime = performance.now();
+      function animate(now) {
+        rafId = requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        curRotX += (targetRotX - curRotX) * 0.12;
+        curRotY += (targetRotY - curRotY) * 0.12;
+        curZoom += (targetZoom - curZoom) * 0.12;
+
+        if (!paused && !isDragging) {
+          targetRotY += dt * 0.16;
+        }
+
+        atomGroup.rotation.x = curRotX;
+        atomGroup.rotation.y = curRotY;
+        camera.position.z = baseCamZ / curZoom;
+
+        if (!paused) {
+          nucleusGroup.rotation.y += dt * 0.35;
+          nucleusGroup.rotation.x += dt * 0.18;
+          dustPoints.rotation.y -= dt * 0.05;
+
+          const pulse = 1 + Math.sin(now * 0.003) * 0.07;
+          nucSprite.scale.set(3.4 * pulse, 3.4 * pulse, 1);
+
+          for (const sys of orbitSystems) {
+            for (const el of sys.electrons) {
+              el.angle += sys.speed * dt * 1.35;
+              el.obj.position.x = Math.cos(el.angle) * sys.radius;
+              el.obj.position.y = Math.sin(el.angle) * sys.radius;
+            }
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+      rafId = requestAnimationFrame(animate);
+
+      cleanupFn = () => {
+        baseCleanup();
+        window.removeEventListener('resize', onResize);
+        sphereGeo.dispose();
+        protonMat.dispose();
+        neutronMat.dispose();
+        electronGeo.dispose();
+        electronMat.dispose();
+        dustGeo.dispose();
+        dustMat.dispose();
+        nucGlowTex.dispose();
+        eGlowTex.dispose();
+        renderer.dispose();
+      };
+    }
+
+    /* -------------------------------------------------------------------
+       مسیر ۲: موتور سه‌بعدی اختصاصی Canvas 2D (Fallback)
+       ------------------------------------------------------------------- */
+    function initCanvas3DFallback() {
+      const ctx = canvas.getContext('2d');
+      const ambientDust = Array.from({ length: 45 }, () => ({
+        x: (Math.random() - 0.5) * 9,
+        y: (Math.random() - 0.5) * 9,
+        z: (Math.random() - 0.5) * 9,
+        s: Math.random() * 1.6 + 0.5
+      }));
+
+      const angles = orbitConfigs.map(cfg =>
+        Array.from({ length: cfg.electrons }, (_, j) => (Math.PI * 2 * j) / cfg.electrons)
+      );
+
+      function rotate3D(x, y, z, rx, ry, rz) {
+        let x1 = x * Math.cos(rz) - y * Math.sin(rz);
+        let y1 = x * Math.sin(rz) + y * Math.cos(rz);
+        let z1 = z;
+        let y2 = y1 * Math.cos(rx) - z1 * Math.sin(rx);
+        let z2 = y1 * Math.sin(rx) + z1 * Math.cos(rx);
+        let x2 = x1;
+        let x3 = x2 * Math.cos(ry) + z2 * Math.sin(ry);
+        let z3 = -x2 * Math.sin(ry) + z2 * Math.cos(ry);
+        return { x: x3, y: y2, z: z3 };
+      }
+
+      let lastTime = performance.now();
+      let nucSpin = 0;
+
+      function render(now) {
+        rafId = requestAnimationFrame(render);
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 540;
+        const h = canvas.clientHeight || 340;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        curRotX += (targetRotX - curRotX) * 0.12;
+        curRotY += (targetRotY - curRotY) * 0.12;
+        curZoom += (targetZoom - curZoom) * 0.12;
+
+        if (!paused) {
+          if (!isDragging) targetRotY += dt * 0.16;
+          nucSpin += dt * 0.4;
+          orbitConfigs.forEach((cfg, idx) => {
+            for (let j = 0; j < angles[idx].length; j++) {
+              angles[idx][j] += cfg.speed * dt * 1.35;
+            }
+          });
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2, cy = h / 2;
+        const fov = 420;
+        const camDist = (orbitConfigs.length > 4 ? 9.8 : 8.2) / curZoom;
+        const scaleBase = Math.min(w, h) * 0.16;
+
+        const project = (pt) => {
+          const zCam = camDist - pt.z;
+          const persp = fov / (fov + zCam * 48);
+          return {
+            sx: cx + pt.x * scaleBase * persp * 1.65,
+            sy: cy + pt.y * scaleBase * persp * 1.65,
+            z: pt.z,
+            persp
+          };
+        };
+
+        for (const d of ambientDust) {
+          const r1 = rotate3D(d.x, d.y, d.z, curRotX * 0.4, curRotY * 0.4, 0);
+          const pr = project(r1);
+          ctx.beginPath();
+          ctx.arc(pr.sx, pr.sy, d.s * pr.persp, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(147,197,253,0.35)';
+          ctx.fill();
+        }
+
+        const coreGlow = ctx.createRadialGradient(cx, cy, 2, cx, cy, 85 * curZoom);
+        coreGlow.addColorStop(0, 'rgba(186,230,253,0.72)');
+        coreGlow.addColorStop(0.35, 'rgba(56,189,248,0.26)');
+        coreGlow.addColorStop(1, 'rgba(7,20,38,0)');
+        ctx.fillStyle = coreGlow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 85 * curZoom, 0, Math.PI * 2);
+        ctx.fill();
+
+        // مدارهای سفید رنگ
+        orbitConfigs.forEach(cfg => {
+          ctx.beginPath();
+          const steps = 72;
+          for (let s = 0; s <= steps; s++) {
+            const a = (Math.PI * 2 * s) / steps;
+            let pt = rotate3D(Math.cos(a) * cfg.radius, Math.sin(a) * cfg.radius, 0, cfg.tiltX, cfg.tiltY, cfg.tiltZ);
+            pt = rotate3D(pt.x, pt.y, pt.z, curRotX, curRotY, 0);
+            const pr = project(pt);
+            if (s === 0) ctx.moveTo(pr.sx, pr.sy);
+            else ctx.lineTo(pr.sx, pr.sy);
+          }
+          ctx.strokeStyle = 'rgba(255,255,255,0.58)';
+          ctx.lineWidth = 1.6;
+          ctx.shadowColor = '#ffffff';
+          ctx.shadowBlur = 7;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        });
+
+        const renderList = [];
+
+        for (const p of nucData.particles) {
+          let pt = rotate3D(p.x, p.y, p.z, nucSpin * 0.5, nucSpin, 0);
+          pt = rotate3D(pt.x, pt.y, pt.z, curRotX, curRotY, 0);
+          const pr = project(pt);
+          renderList.push({
+            kind: p.type,
+            sx: pr.sx,
+            sy: pr.sy,
+            z: pr.z,
+            rad: p.r * scaleBase * pr.persp * 1.65
+          });
+        }
+
+        orbitConfigs.forEach((cfg, idx) => {
+          angles[idx].forEach(ang => {
+            let pt = rotate3D(Math.cos(ang) * cfg.radius, Math.sin(ang) * cfg.radius, 0, cfg.tiltX, cfg.tiltY, cfg.tiltZ);
+            pt = rotate3D(pt.x, pt.y, pt.z, curRotX, curRotY, 0);
+            const pr = project(pt);
+            renderList.push({
+              kind: 'e',
+              sx: pr.sx,
+              sy: pr.sy,
+              z: pr.z,
+              rad: 0.13 * scaleBase * pr.persp * 1.65
+            });
+          });
+        });
+
+        renderList.sort((a, b) => a.z - b.z);
+
+        for (const item of renderList) {
+          const r = Math.max(2.5, item.rad);
+          if (item.kind === 'e') {
+            // الکترون قرمز درخشان
+            const eg = ctx.createRadialGradient(item.sx, item.sy, 0, item.sx, item.sy, r * 2.6);
+            eg.addColorStop(0, '#ffe4e6');
+            eg.addColorStop(0.35, '#ff4d6d');
+            eg.addColorStop(1, 'rgba(255,77,109,0)');
+            ctx.fillStyle = eg;
+            ctx.beginPath();
+            ctx.arc(item.sx, item.sy, r * 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const sg = ctx.createRadialGradient(
+              item.sx - r * 0.32, item.sy - r * 0.32, r * 0.1,
+              item.sx, item.sy, r
+            );
+            if (item.kind === 'p') {
+              // پروتون آبی
+              sg.addColorStop(0, '#e0f2fe');
+              sg.addColorStop(0.45, '#38bdf8');
+              sg.addColorStop(1, '#0369a1');
+            } else {
+              // نوترون نارنجی
+              sg.addColorStop(0, '#ffedd5');
+              sg.addColorStop(0.48, '#fb923c');
+              sg.addColorStop(1, '#9a3412');
+            }
+            ctx.fillStyle = sg;
+            ctx.beginPath();
+            ctx.arc(item.sx, item.sy, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.restore();
+      }
+      rafId = requestAnimationFrame(render);
+      cleanupFn = baseCleanup;
+    }
+
+    return {
+      resetCamera() {
+        targetRotX = 0.28;
+        targetRotY = -0.35;
+        targetZoom = 1.0;
+      },
+      togglePause() {
+        paused = !paused;
+        return paused;
+      }
+    };
+  }
+
+  return { mount, stop };
+})();
+
+function desc(e){const C=CATS[e.c];let t=e.name+' (نماد: '+e.sym+') عنصر شماره‌ی '+fa(e.z)+' جدول تناوبی است و در دسته‌ی «'+C[0]+'» قرار دارد. '+(FACT[e.z]?FACT[e.z]+' ':'')+C[2]+' هسته‌ی اتم '+e.name+' '+fa(e.z)+' پروتون و '+fa(e.n)+' نوترون دارد و '+fa(e.z)+' الکترون در '+fa(e.sh.length)+' لایه دور آن می‌چرخد؛ پس در دوره‌ی '+fa(e.sh.length)+' جدول تناوبی قرار می‌گیرد.';
+if(e.z>=84||e.z==43||e.z==61)t+=' این عنصر پرتوزا (رادیواکتیو) است، یعنی هسته‌اش ناپایدار است و با گذر زمان تغییر می‌کند.';if(e.z>=95)t+=' این عنصر در طبیعت یافت نمی‌شود و دانشمندان آن را در آزمایشگاه می‌سازند.';return t}
+
+const IC=p=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const I_OK=IC('<path d="m5 12.5 4.5 4.5L19 7"/>'),I_NO=IC('<path d="M6 6l12 12M18 6 6 18"/>'),I_X=I_NO,
+I_R=IC('<path d="m9 6 6 6-6 6"/>'),I_L=IC('<path d="m15 6-6 6 6 6"/>'),
+I_T=IC('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+I_A=IC('<path d="m5 12.5 4.5 4.5L19 7"/>');
+const root=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const g=document.getElementById('g'),q=document.getElementById('q'),f=document.getElementById('f'),d=document.getElementById('d'),dc=document.getElementById('dc'),cn=document.getElementById('cn'),stt=document.getElementById('st'),qx0=document.getElementById('qc0'),leg=document.getElementById('leg');let cur=1,SEL=0;
+
+/* theme */
+function theme(t,save){root.dataset.theme=t;document.getElementById('thl').textContent=t=='deep'?'آبی سرمه‌ای':'آبی تیره‌تر';document.querySelector('meta[name=theme-color]').content=t=='deep'?'#030b17':'#071426';if(save)try{localStorage.setItem('atom-theme',t)}catch(x){}}
+try{theme(localStorage.getItem('atom-theme')=='deep'?'deep':'navy')}catch(x){theme('navy')}
+document.getElementById('th').onclick=()=>theme(root.dataset.theme=='deep'?'navy':'deep',1);
+
+/* dialogs */
+function cl(x){if(!x.open)return;if(x===d)Atom3D.stop();if(RM){x.close();return}x.classList.add('out');setTimeout(()=>{x.classList.remove('out');x.close()},190)}
+[d,document.getElementById('qd')].forEach(x=>{x.addEventListener('cancel',ev=>{ev.preventDefault();cl(x)});x.addEventListener('click',ev=>{if(ev.target===x)cl(x)})});
+
+/* legend + filter */
+const CNT={};E.forEach(e=>CNT[e.c]=(CNT[e.c]||0)+1);
+for(const k in CATS){f.add(new Option(CATS[k][0],k));leg.insertAdjacentHTML('beforeend','<button class="chip" data-k="'+k+'" aria-pressed="false"><i style="background:'+CATS[k][1]+';color:'+CATS[k][1]+'"></i>'+CATS[k][0]+'<em>'+fa(CNT[k])+'</em></button>')}
+leg.onclick=ev=>{const b=ev.target.closest('.chip');if(!b)return;f.value=f.value==b.dataset.k?'':b.dataset.k;draw()};
+function draw(){const s=q.value.trim().toLowerCase(),c=f.value;qx0.hidden=!q.value;
+const L=E.filter(e=>(!c||e.c==c)&&(!s||e.name.includes(s)||e.sym.toLowerCase()==s||String(e.z)==s||fa(e.z)==s||e.sym.toLowerCase().startsWith(s)));
+cn.textContent=fa(L.length);
+g.innerHTML=L.map((e,i)=>'<button class="t'+(e.z==SEL?' sel':'')+'" style="--c:'+CATS[e.c][1]+';--i:'+Math.min(i,40)+'" data-z="'+e.z+'" aria-label="'+e.name+'، '+e.sym+'، عدد اتمی '+fa(e.z)+'" aria-pressed="'+(e.z==SEL)+'"><small>'+fa(e.z)+'</small><b>'+e.sym+'</b><span>'+e.name+'</span></button>').join('')||'<p class="empty">عنصری پیدا نشد. نام یا نماد دیگری امتحان کنید.</p>';
+leg.querySelectorAll('.chip').forEach(b=>{const on=b.dataset.k==c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function sel(z){SEL=z;const e=E[z-1];stt.textContent='عنصر انتخاب‌شده: '+e.name+' ('+e.sym+') — عدد اتمی '+fa(z);g.querySelectorAll('.t').forEach(b=>{const on=+b.dataset.z==z;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)})}
+
+function show(z){
+  cur=z;sel(z);
+  const e=E[z-1],c=CATS[e.c][1];
+  dc.innerHTML=
+    '<div class="dh"><button class="sec" id="pv" aria-label="عنصر قبلی">'+I_R+'قبلی</button><button class="sec" id="x" aria-label="بستن">بستن'+I_X+'</button><button class="sec" id="nx" aria-label="عنصر بعدی">بعدی'+I_L+'</button></div>'+
+    '<div class="big" style="--c:'+c+'"><div class="sym">'+e.sym+'</div><div><h2>'+e.name+'</h2><div class="sub">دوره‌ی '+fa(e.sh.length)+' جدول تناوبی</div><span class="cat-tag">'+CATS[e.c][0]+'</span></div></div>'+
+    '<div class="cnt"><div><b>'+fa(e.z)+'</b>عدد اتمی</div><div><b style="font-size:22px;padding:2px 0">'+fa(e.a)+'</b>جرم اتمی (amu)</div><div class="p"><b>'+fa(e.z)+'</b>پروتون (+)</div><div class="n"><b>'+fa(e.n)+'</b>نوترون (۰)</div><div class="e"><b>'+fa(e.z)+'</b>الکترون (−)</div></div>'+
+    '<div class="atom3d-wrap" id="a3d">'+
+      '<div class="atom3d-hud-top">'+
+        '<span class="atom3d-badge">مدل سه‌بعدی تعاملی (تصویرسازی آموزشی)</span>'+
+        '<div class="atom3d-ctrls">'+
+          '<button type="button" class="atom3d-btn" id="btnPause" aria-label="توقف یا ادامه چرخش">'+(RM?'پخش':'توقف')+'</button>'+
+          '<button type="button" class="atom3d-btn" id="btnResetCam" aria-label="بازگرداندن زاویه دوربین">بازنشانی دید</button>'+
+        '</div>'+
+      '</div>'+
+      '<canvas class="atom3d-canvas" aria-label="مدل سه‌بعدی اتم '+e.name+'"></canvas>'+
+      '<div class="atom3d-hud-bot"><span id="a3dNote">چرخش با کشیدن • بزرگ‌نمایی با اسکرول/دو انگشت</span><span id="a3dCluster"></span></div>'+
+    '</div>'+
+    '<div class="leg2"><span><i class="dot" style="background:var(--p);color:var(--p)"></i>پروتون ('+fa(e.z)+')</span><span><i class="dot" style="background:var(--n);color:var(--n)"></i>نوترون ('+fa(e.n)+')</span><span><i class="dot" style="background:var(--e);color:var(--e)"></i>الکترون ('+fa(e.z)+')</span><span>لایه‌ها: '+e.sh.map(fa).join(" ، ")+'</span></div>'+
+    '<div class="txt"><h3>توضیحات</h3><p>'+desc(e)+'</p></div>';
+
+  if(!d.open)d.showModal();
+  d.scrollTop=0;
+
+  const ctrl = Atom3D.mount(document.getElementById('a3d'), e, {
+    onStats(st) {
+      const clEl = document.getElementById('a3dCluster');
+      if (clEl && st.isClustered) {
+        clEl.textContent = 'خوشه بهینه (' + fa(st.count) + ' از ' + fa(st.total) + ' نوکلئون)';
+      }
+    }
+  });
+
+  document.getElementById('btnResetCam').onclick = () => ctrl.resetCamera();
+  document.getElementById('btnPause').onclick = (ev) => {
+    const isPaused = ctrl.togglePause();
+    ev.currentTarget.textContent = isPaused ? 'پخش' : 'توقف';
+  };
+  document.getElementById('x').onclick=()=>cl(d);
+  document.getElementById('pv').onclick=()=>show(z>1?z-1:118);
+  document.getElementById('nx').onclick=()=>show(z<118?z+1:1);
+}
+g.onclick=ev=>{const b=ev.target.closest('.t');if(b)show(+b.dataset.z)};
+
+/* quiz */
+const qd=document.getElementById('qd'),qc=document.getElementById('qc'),LN={20:'آسان',54:'متوسط',118:'سخت'};let LV=20,SC=0,TN=0,QE,DONE=false;
+function stat(){const a=document.getElementById('sc');if(a){a.textContent=fa(SC)+' از '+fa(TN);document.getElementById('pbi').style.width=(TN?SC/TN*100:0)+'%'}}
+function nq(){DONE=false;QE=E[Math.floor(Math.random()*LV)];const e=QE;qc.innerHTML='<div class="dh"><b>'+I_T+'آزمون اتم</b><button class="sec" id="qx">بستن'+I_X+'</button></div><div class="qh"><span class="pill">امتیاز: <b id="sc"></b></span><span class="pill">سطح: <b>'+LN[LV]+'</b></span><span class="pill">سؤال: <b>'+fa(TN+1)+'</b></span><select id="lv" aria-label="سطح"><option value="20">آسان (۲۰ عنصر اول)</option><option value="54">متوسط (۵۴ عنصر اول)</option><option value="118">سخت (همه)</option></select></div><div class="pb"><i id="pbi"></i></div><div class="big" style="--c:'+CATS[e.c][1]+'"><div class="sym sm">'+e.sym+'</div><div><h2>'+e.name+'</h2><div class="sub">عدد اتمی: '+fa(e.z)+'<br>جرم اتمی: '+fa(e.a)+' amu</div></div></div><div class="qb2"><p style="margin:6px 0">این اتم خنثی است. تعداد ذره‌های آن را بنویسید:</p><div class="qr"><label for="ap"><i class="dot" style="background:var(--p)"></i>پروتون (+)</label><input id="ap" type="number" inputmode="numeric" min="0"><em id="rp"></em></div><div class="qr"><label for="an"><i class="dot" style="background:var(--n)"></i>نوترون (۰)</label><input id="an" type="number" inputmode="numeric" min="0"><em id="rn"></em></div><div class="qr"><label for="ae"><i class="dot" style="background:var(--e)"></i>الکترون (−)</label><input id="ae" type="number" inputmode="numeric" min="0"><em id="re"></em></div><div class="acts"><button class="go" id="ck">'+I_A+'بررسی پاسخ</button><button class="sec" id="nx2">اتم بعدی'+I_L+'</button></div><div id="rs" aria-live="polite"></div></div>';stat();
+const lv=document.getElementById('lv');lv.value=LV;lv.onchange=()=>{LV=+lv.value;nq()};
+document.getElementById('qx').onclick=()=>cl(qd);document.getElementById('nx2').onclick=nq;document.getElementById('ck').onclick=ck;
+qc.querySelectorAll('input').forEach(i=>i.onkeydown=ev=>{if(ev.key=='Enter')ck()});document.getElementById('ap').focus()}
+function ck(){const e=QE,v=[['p',e.z],['n',e.n],['e',e.z]];let all=true,empty=false;for(const[k,r]of v){const x=document.getElementById('a'+k).value;if(x==='')empty=true}
+if(empty){document.getElementById('rs').innerHTML='<b class="bad">هر سه خانه را پر کنید.</b>';return}
+for(const[k,r]of v){const ok=+document.getElementById('a'+k).value===r;all=all&&ok;const row=document.getElementById('a'+k).closest('.qr');row.classList.remove('good','wrong');void row.offsetWidth;row.classList.add(ok?'good':'wrong');document.getElementById('r'+k).innerHTML=ok?'<span class="ok">'+I_OK+'درست</span>':'<span class="bad">'+I_NO+'پاسخ: '+fa(r)+'</span>'}
+if(!DONE){DONE=true;TN++;if(all)SC++}stat();
+document.getElementById('rs').innerHTML='<div class="card '+(all?'win':'lose')+'"><b class="'+(all?'ok':'bad')+'">'+(all?I_OK+'آفرین! همه درست بود':'تقریباً! راه حل را ببینید:')+'</b><ul><li>پروتون = عدد اتمی = '+fa(e.z)+'</li><li>اتم خنثی است، پس الکترون = پروتون = '+fa(e.z)+'</li><li>نوترون = جرم اتمی − عدد اتمی = '+fa(e.a)+' − '+fa(e.z)+' = '+fa(e.n)+'</li></ul><div class="atom">'+svg(e)+'</div></div>'}
+document.getElementById('qb').onclick=()=>{SC=0;TN=0;nq();qd.showModal()};
+
+/* controls */
+q.oninput=draw;f.onchange=draw;
+qx0.onclick=()=>{q.value='';draw();q.focus()};
+document.getElementById('rf').onclick=()=>{q.value='';f.value='';draw()};
+const tp=document.getElementById('top');tp.onclick=()=>scrollTo({top:0});
+addEventListener('scroll',()=>tp.classList.toggle('on',scrollY>500),{passive:true});
+draw();
+
+/* loader */
+const ld=document.getElementById('ld'),hide=()=>{ld.classList.add('off');setTimeout(()=>ld.remove(),600)};
+addEventListener('load',()=>setTimeout(hide,RM?0:500));setTimeout(hide,3000);
+
+/* ambient particles */
+(function(){const cv=document.getElementById('fx');if(RM||!cv.getContext)return;const x=cv.getContext('2d');let W,H,P=[];
+function rs(){const r=devicePixelRatio>1?1.5:1;W=cv.width=innerWidth*r;H=cv.height=innerHeight*r;P=Array.from({length:innerWidth<600?22:42},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.5)*r,vx:(Math.random()-.5)*.25*r,vy:(Math.random()-.5)*.25*r,a:Math.random()*.5+.15}))}
+rs();addEventListener('resize',rs);
+(function t(){if(!document.hidden){x.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle='rgba(120,200,255,'+p.a+')';x.fill()}}requestAnimationFrame(t)})()})();
+</script>
+</body>
+</html>
