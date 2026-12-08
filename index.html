@@ -961,68 +961,27 @@ rs();addEventListener('resize',rs);
    
 <div class="atomist-entry">
   <a href="atom-structure.html">
-    <span class="entry-symbol">⚛</span>
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
     <span>آموزش ساختار اتم چیست؟</span>
-    <span class="entry-arrow">←</span>
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
   </a>
 </div>
 
 <style>
-.atomist-entry {
-  direction: rtl;
-  text-align: center;
-  margin: 45px auto;
-  padding: 15px;
-}
-
-.atomist-entry a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  max-width: 95%;
-  padding: 18px 30px;
-  border-radius: 50px;
-  color: #fff;
-  text-decoration: none;
-  font-family: Tahoma, Arial, sans-serif;
-  font-size: 19px;
-  font-weight: bold;
-  background: linear-gradient(130deg, #078cff, #0641b5);
-  border: 2px solid #42ddff;
-  box-shadow:
-    0 0 20px #008cff99,
-    0 8px 0 #05265e,
-    0 15px 30px #0008;
-  transition: .3s ease;
-}
-
-.atomist-entry a:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 0 32px #00cfff,
-    0 12px 0 #05265e,
-    0 18px 35px #0009;
-}
-
-.entry-symbol {
-  font-size: 30px;
-  color: #baf5ff;
-}
-
-.entry-arrow {
-  font-size: 28px;
-  color: #5af0ff;
-}
-
-@media(max-width:500px) {
-  .atomist-entry a {
-    font-size: 15px;
-    padding: 14px 17px;
-    gap: 9px;
-  }
-}
+.atomist-entry{position:relative;z-index:1;display:flex;justify-content:center;max-width:1000px;margin:18px auto 30px;padding:0 12px}
+.atomist-entry a{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:8px 16px 8px 12px;border-radius:14px;text-decoration:none;
+font:600 14.5px/1.8 Vazirmatn,Tahoma,sans-serif;color:var(--fg,#eaf3ff);
+background:linear-gradient(180deg,#143059,#0e2446);border:1px solid var(--bd,#25477a);
+box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 3px 0 #08162c,0 6px 12px rgba(0,0,0,.3);
+transition:transform .12s,border-color .2s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.atomist-entry .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.atomist-entry .ic:first-child{color:var(--ac2,#22d3ee)}
+.atomist-entry .ic:last-child{opacity:.7;transition:transform .2s,opacity .2s}
+.atomist-entry a:hover{transform:translateY(-2px);border-color:#7be8ff}
+.atomist-entry a:hover .ic:last-child{opacity:1;transform:translateX(-3px)}
+.atomist-entry a:active{transform:translateY(2px);box-shadow:0 1px 0 #08162c}
+.atomist-entry a:focus-visible{outline:3px solid #7be8ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.atomist-entry a,.atomist-entry .ic{transition:none}}
 </style>
-
 </body>
 </html>
