@@ -3,223 +3,710 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>ساختار اتم چیست؟ پروتون، نوترون و الکترون | Atomist</title>
-
-  <meta name="description" content="با ساختار اتم، هسته، پروتون، نوترون و الکترون به زبان ساده آشنا شوید. آموزش شیمی در Atomist.">
-
-  <meta name="robots" content="index, follow">
-
-  <link rel="canonical" href="https://mohammaddavari1392-maker.github.io/Atomist/atom-structure.html">
-
-  <meta name="theme-color" content="#08152f">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="آموزش کامل ساختار اتم، پروتون، نوترون، الکترون، عدد اتمی و عدد جرمی همراه با آزمایشگاه تعاملی سه‌بعدی.">
+  <title>آموزش ساختار اتم | ATOMIST</title>
 
   <style>
+    :root {
+      --navy: #030d20;
+      --navy2: #071a35;
+      --blue: #087cff;
+      --cyan: #31dfff;
+      --white: #f2f8ff;
+      --muted: #b8cce4;
+      --panel: rgba(10, 35, 69, .78);
+      --line: rgba(55, 190, 255, .25);
+    }
+
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      margin: 0;
-      background: #071329;
-      color: #edf4ff;
       font-family: Tahoma, Arial, sans-serif;
-      line-height: 2;
+      background:
+        radial-gradient(ellipse at 15% 20%, #07336a 0, transparent 35%),
+        radial-gradient(ellipse at 90% 60%, #06254b 0, transparent 35%),
+        var(--navy);
+      color: var(--white);
+      line-height: 1.9;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
     }
 
     .container {
-      width: 90%;
-      max-width: 900px;
+      width: min(1160px, 92%);
       margin: auto;
     }
 
-    header {
-      background: #102344;
-      padding: 18px;
-      border-bottom: 2px solid #287bd1;
+    /* نوار بالای سایت */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(2, 12, 29, .88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
 
-    header a {
-      color: #54d6e8;
-      text-decoration: none;
-      font-size: 22px;
-      font-weight: bold;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 55px 15px;
-      background: linear-gradient(135deg, #102d54, #071329);
-    }
-
-    .hero h1 {
-      font-size: 34px;
-      color: #58a6ff;
-    }
-
-    .hero p {
-      color: #c5d7ed;
-      font-size: 17px;
-    }
-
-    section {
-      background: #102344;
-      margin: 25px 0;
-      padding: 25px;
-      border-radius: 15px;
-      border: 1px solid #24446e;
-    }
-
-    h2 {
-      color: #54d6e8;
-      border-bottom: 1px solid #31547c;
-      padding-bottom: 10px;
-    }
-
-    h3 {
-      color: #83c4ff;
-    }
-
-    p, li {
-      color: #d0def0;
-    }
-
-    .particles {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .particle {
-      background: #18365e;
-      text-align: center;
-      padding: 18px 10px;
-      border-radius: 12px;
-    }
-
-    .particle strong {
-      display: block;
-      font-size: 19px;
-      color: white;
-    }
-
-    .particle span {
-      color: #c5d7ed;
-      font-size: 14px;
-    }
-
-    .proton {
-      border-top: 4px solid #ff7777;
-    }
-
-    .neutron {
-      border-top: 4px solid #aab8ca;
-    }
-
-    .electron {
-      border-top: 4px solid #55c8ff;
-    }
-
-    .atom {
-      width: 230px;
-      height: 230px;
-      margin: 25px auto;
-      position: relative;
+    .nav {
+      min-height: 76px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #a9d8ff;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .brand-mark {
+      color: var(--cyan);
+      font-size: 38px;
+      text-shadow: 0 0 18px var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .home-link {
+      padding: 9px 18px;
+      border: 1px solid var(--cyan);
+      border-radius: 30px;
+      color: white !important;
+      box-shadow: 0 0 14px #008cff55;
+    }
+
+    /* بخش معرفی */
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 35px;
+      padding: 55px 0 65px;
+    }
+
+    .hero-visual {
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      perspective: 900px;
+    }
+
+    .atom-stage {
+      width: min(430px, 90vw);
+      aspect-ratio: 1;
+      position: relative;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 0 35px #007bff55);
+    }
+
+    .atom-glow {
+      position: absolute;
+      width: 48%;
+      height: 48%;
+      border-radius: 50%;
+      background: #087cff;
+      filter: blur(75px);
+      opacity: .25;
+    }
+
+    .nucleus {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fff, #2d9dff 24%, #0750ba 65%, #031b50);
+      box-shadow: 0 0 30px #20aaff, 0 0 70px #087cff99;
+      z-index: 4;
+      animation: nucleusPulse 3s ease-in-out infinite;
+    }
+
+    .nucleus::before,
+    .nucleus::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      width: 53px;
+      height: 53px;
+      background: radial-gradient(circle at 30% 25%, #fff, #ff8191 25%, #c51c51 70%, #5d0c38);
+      box-shadow: 0 0 15px #ff426e;
+    }
+
+    .nucleus::before {
+      top: 12px;
+      left: -20px;
+    }
+
+    .nucleus::after {
+      bottom: 4px;
+      right: -17px;
+      background: radial-gradient(circle at 30% 25%, #fff, #6ccaff 25%, #075ec6 70%, #032b67);
+      box-shadow: 0 0 15px #27bfff;
     }
 
     .orbit {
       position: absolute;
-      width: 220px;
-      height: 95px;
-      border: 2px solid #58a6ff;
+      width: 92%;
+      height: 34%;
+      border: 2px solid rgba(75, 190, 255, .9);
       border-radius: 50%;
+      box-shadow: 0 0 12px #008cff88, inset 0 0 12px #008cff44;
+      transform-style: preserve-3d;
     }
 
     .orbit.one {
-      transform: rotate(0deg);
+      transform: rotate(25deg);
     }
 
     .orbit.two {
-      transform: rotate(60deg);
+      transform: rotate(-48deg);
     }
 
     .orbit.three {
-      transform: rotate(-60deg);
+      transform: rotate(90deg);
+      width: 86%;
+      height: 32%;
     }
 
-    .nucleus {
+    .electron {
+      position: absolute;
+      top: 50%;
+      right: -9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, white, #51eaff 35%, #087cff 75%);
+      box-shadow: 0 0 12px #31dfff, 0 0 25px #087cff;
+    }
+
+    .orbit.one .electron {
+      animation: electronGlow 2s infinite alternate;
+    }
+
+    .orbit.two .electron {
+      right: auto;
+      left: -9px;
+      animation: electronGlow 1.6s infinite alternate;
+    }
+
+    .orbit.three .electron {
+      animation: electronGlow 2.4s infinite alternate;
+    }
+
+    .platform {
+      position: absolute;
+      bottom: 2%;
+      width: 88%;
+      height: 55px;
+      border: 2px solid #168fff;
+      border-radius: 50%;
+      transform: rotateX(68deg);
+      box-shadow: 0 0 15px #008cff, 0 0 35px #008cff88;
+    }
+
+    .platform::before,
+    .platform::after {
+      content: "";
+      position: absolute;
+      inset: 9px 12%;
+      border: 2px solid #32dfff;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #00bfff;
+    }
+
+    .platform::after {
+      inset: 19px 25%;
+      opacity: .6;
+    }
+
+    @keyframes nucleusPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    @keyframes electronGlow {
+      from { filter: brightness(.8); }
+      to { filter: brightness(1.7); }
+    }
+
+    .hero-content .eyebrow {
+      color: var(--cyan);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.2;
+      color: #e8f5ff;
+      text-shadow: 0 0 25px #168fff88;
+      direction: ltr;
+      text-align: right;
+      margin-bottom: 15px;
+    }
+
+    .hero-content h2 {
+      color: var(--cyan);
+      font-size: clamp(22px, 3vw, 31px);
+      margin-bottom: 18px;
+    }
+
+    .hero-content p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 570px;
+      margin-bottom: 28px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 25px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 40px;
+      border: 1px solid #45e7ff;
+      background: linear-gradient(120deg, #078dff, #0644bd);
+      box-shadow: 0 0 22px #008cff77, 0 7px 0 #052b70;
+      transition: .25s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 30px #00cfff, 0 10px 0 #052b70;
+    }
+
+    /* نوار ویژگی‌ها */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 70px;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 22px 10px;
+      color: #cce6ff;
+      border-left: 1px solid var(--line);
+    }
+
+    .feature:last-child {
+      border-left: 0;
+    }
+
+    .feature span {
+      display: block;
+      color: var(--cyan);
+      font-size: 27px;
+      margin-bottom: 5px;
+    }
+
+    /* بخش‌های آموزشی */
+    section.lesson-section {
+      padding: 55px 0;
+      scroll-margin-top: 90px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-heading small {
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(25px, 4vw, 36px);
+      margin: 7px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .info-panel {
+      background: linear-gradient(145deg, rgba(13, 47, 86, .85), rgba(4, 19, 42, .9));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 27px;
+      box-shadow: 0 15px 40px #0004, inset 0 0 25px #168fff0b;
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .part-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 25px;
+      transition: .25s;
+      box-shadow: 0 12px 25px #0003;
+    }
+
+    .part-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 25px #008cff33;
+    }
+
+    .particle {
       width: 65px;
       height: 65px;
-      background: #287bd1;
+      display: grid;
+      place-items: center;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
+      margin-bottom: 15px;
+      font-size: 25px;
       font-weight: bold;
-      z-index: 2;
-      box-shadow: 0 0 25px #287bd1;
+      box-shadow: 0 0 22px currentColor;
     }
 
-    .note {
-      background: #18365e;
-      padding: 15px;
-      border-right: 4px solid #54d6e8;
-      border-radius: 8px;
+    .proton .particle {
+      background: radial-gradient(circle at 30% 25%, #fff, #ff7789 28%, #bd174b 75%);
+      color: #ff607c;
+    }
+
+    .neutron .particle {
+      background: radial-gradient(circle at 30% 25%, #fff, #b6c8dc 28%, #526985 75%);
+      color: #b7d0ed;
+    }
+
+    .electron-card .particle {
+      background: radial-gradient(circle at 30% 25%, #fff, #6deaff 28%, #0875db 75%);
+      color: #34dfff;
+    }
+
+    .part-card h3 {
+      margin-bottom: 8px;
+      font-size: 21px;
+    }
+
+    .part-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 4px 11px;
+      border-radius: 20px;
+      background: #087cff22;
+      border: 1px solid var(--line);
+      color: #8bdfff;
+      font-size: 12px;
+    }
+
+    /* عدد اتمی و جرمی */
+    .number-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .number-box {
+      padding: 25px;
+      border-radius: 18px;
+      background: rgba(5, 28, 57, .85);
+      border: 1px solid var(--line);
+    }
+
+    .number-box h3 {
+      color: var(--cyan);
+      margin-bottom: 8px;
     }
 
     .formula {
+      direction: ltr;
       text-align: center;
       font-size: 22px;
-      color: #54d6e8;
       padding: 15px;
-      background: #071329;
-      border-radius: 10px;
+      margin-top: 12px;
+      border-radius: 12px;
+      background: #087cff1c;
+      color: #bceeff;
+    }
+
+    /* آزمایشگاه */
+    .lab {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .lab-controls {
+      display: grid;
+      gap: 13px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      background: #071a34;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+
+    .control-row strong {
+      color: #e8f6ff;
+    }
+
+    .control-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-actions button {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--cyan);
+      color: white;
+      background: #0758ad;
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    .control-actions button:hover {
+      background: #078cff;
+    }
+
+    .count {
+      min-width: 22px;
+      text-align: center;
+      color: var(--cyan);
+      font-weight: bold;
+    }
+
+    .lab-result {
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: 20px;
+      background: radial-gradient(circle at top, #0b3970, #06162d 70%);
+      border: 1px solid var(--line);
+    }
+
+    .element-symbol {
+      direction: ltr;
+      font-size: 72px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 0 25px #16aaff;
+      line-height: 1.3;
+    }
+
+    .element-name {
+      font-size: 21px;
+      color: var(--cyan);
+      margin-bottom: 15px;
+    }
+
+    .result-line {
+      color: var(--muted);
+      margin: 5px;
+    }
+
+    .reset-btn {
+      border: 1px solid #6aaeff;
+      border-radius: 25px;
+      background: transparent;
+      color: #bceaff;
+      padding: 9px 18px;
+      margin-top: 18px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* آزمون */
+    .quiz-list {
+      display: grid;
+      gap: 18px;
     }
 
     .question {
-      background: #18365e;
-      margin: 12px 0;
-      padding: 15px;
+      padding: 20px;
+      background: #071a34;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+
+    .question h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .answer {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 10px 13px;
+      margin-top: 8px;
       border-radius: 10px;
+      border: 1px solid #25466d;
+      background: #0a2445;
+      color: var(--white);
+      font-family: inherit;
+      cursor: pointer;
+      transition: .2s;
     }
 
-    .question strong {
-      color: #58a6ff;
+    .answer:hover {
+      border-color: var(--cyan);
+      background: #0b3765;
     }
 
-    footer {
+    .answer.correct {
+      border-color: #39df9b;
+      background: #0b543e;
+    }
+
+    .answer.wrong {
+      border-color: #ff7184;
+      background: #61263b;
+    }
+
+    .quiz-result {
+      color: var(--cyan);
+      font-size: 19px;
+      font-weight: bold;
+      margin-top: 20px;
       text-align: center;
-      padding: 25px;
-      color: #9eb4d1;
-      border-top: 1px solid #24446e;
     }
 
-    .home-link {
-      display: inline-block;
-      background: #287bd1;
-      color: white;
+    /* پابرگ */
+    footer {
+      margin-top: 60px;
+      padding: 30px 0;
+      text-align: center;
+      background: #020a17;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--cyan);
       text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 9px;
-      margin-top: 15px;
     }
 
-    @media (max-width: 600px) {
-      .particles {
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 30px;
+      }
+
+      .hero-content p {
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .hero-visual {
+        grid-row: 1;
+        min-height: 330px;
+      }
+
+      .atom-stage {
+        width: min(340px, 85vw);
+      }
+
+      .parts-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero h1 {
-        font-size: 27px;
+      .lab {
+        grid-template-columns: 1fr;
       }
 
-      section {
+      .features {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .feature:nth-child(2) {
+        border-left: 0;
+      }
+
+      .feature:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links a:not(.home-link) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand {
+        font-size: 20px;
+      }
+
+      .hero-content h1 {
+        font-size: 43px;
+      }
+
+      .number-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-panel {
         padding: 17px;
       }
     }
@@ -228,196 +715,376 @@
 
 <body>
 
-<header>
-  <div class="container">
-    <a href="index.html">⚛ ATOMIST</a>
-  </div>
-</header>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">⚛</span>
+        <span>ATOMIST</span>
+      </a>
 
-<div class="hero">
-  <div class="container">
-    <h1>ساختار اتم چیست؟</h1>
-    <p>
-      سفری جذاب به دنیای کوچک اتم‌ها و ذرات سازنده ماده
-    </p>
-  </div>
-</div>
-
-<main class="container">
-
-  <section>
-    <h2>۱. اتم چیست؟</h2>
-
-    <p>
-      اتم یکی از واحدهای بنیادی سازنده ماده است.
-      تمام مواد اطراف ما از اتم‌ها ساخته شده‌اند.
-      اتم از یک هسته مرکزی و الکترون‌هایی در اطراف آن تشکیل شده است.
-    </p>
-  </section>
-
-  <section>
-    <h2>۲. شکل ساده ساختار اتم</h2>
-
-    <div class="atom">
-      <div class="orbit one"></div>
-      <div class="orbit two"></div>
-      <div class="orbit three"></div>
-      <div class="nucleus">هسته</div>
+      <nav class="nav-links">
+        <a href="#lesson">درس اتم</a>
+        <a href="#particles">اجزای اتم</a>
+        <a href="#laboratory">آزمایشگاه</a>
+        <a class="home-link" href="index.html">بازگشت به صفحه اصلی</a>
+      </nav>
     </div>
+  </header>
 
-    <p class="note">
-      توجه: این شکل فقط یک مدل آموزشی ساده است.
-      در واقعیت، الکترون‌ها مانند سیاره‌ها در مسیرهای ثابت
-      به دور هسته حرکت نمی‌کنند.
-    </p>
-  </section>
+  <main>
 
-  <section>
-    <h2>۳. ذرات سازنده اتم</h2>
-
-    <p>
-      سه ذره مهم در ساختار ساده اتم عبارت‌اند از:
-    </p>
-
-    <div class="particles">
-
-      <div class="particle proton">
-        <strong>پروتون</strong>
-        <span>بار الکتریکی مثبت (+)</span>
+    <!-- معرفی درس -->
+    <section class="container hero">
+      <div class="hero-visual">
+        <div class="atom-stage">
+          <div class="atom-glow"></div>
+          <div class="orbit one"><span class="electron"></span></div>
+          <div class="orbit two"><span class="electron"></span></div>
+          <div class="orbit three"><span class="electron"></span></div>
+          <div class="nucleus"></div>
+          <div class="platform"></div>
+        </div>
       </div>
 
-      <div class="particle neutron">
-        <strong>نوترون</strong>
-        <span>بدون بار الکتریکی (۰)</span>
+      <div class="hero-content">
+        <div class="eyebrow">سفر به دنیای بی‌نهایت کوچک</div>
+        <h1>ATOMIST</h1>
+        <h2>ساختار اتم را کشف کن!</h2>
+        <p>
+          همه چیز در جهان از ماده ساخته شده است و ماده از ذرات بسیار کوچکی
+          به نام اتم تشکیل می‌شود. در این درس با ساختار اتم آشنا می‌شویم،
+          ذرات سازنده آن را می‌شناسیم و با یک آزمایشگاه تعاملی اتم می‌سازیم.
+        </p>
+        <a class="primary-btn" href="#lesson">
+          <span>⚛</span>
+          شروع آموزش ساختار اتم
+          <span>←</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="container features">
+      <div class="feature"><span>◇</span>مدل سه‌بعدی اتم</div>
+      <div class="feature"><span>⚗</span>آزمایشگاه تعاملی</div>
+      <div class="feature"><span>▤</span>آموزش مرحله‌ای</div>
+      <div class="feature"><span>✦</span>یادگیری آسان</div>
+    </div>
+
+    <!-- درس اول -->
+    <section class="container lesson-section" id="lesson">
+      <div class="section-heading">
+        <small>LESSON 01</small>
+        <h2>اتم چیست؟</h2>
+        <p>کوچک‌ترین واحد سازنده یک عنصر که ویژگی‌های شیمیایی آن عنصر را حفظ می‌کند.</p>
       </div>
 
-      <div class="particle electron">
-        <strong>الکترون</strong>
-        <span>بار الکتریکی منفی (-)</span>
+      <div class="info-panel">
+        <p>
+          اتم از یک هسته مرکزی و الکترون‌هایی تشکیل شده است که در اطراف
+          هسته قرار دارند. هسته شامل پروتون و نوترون است. بیشتر جرم اتم
+          در هسته آن متمرکز شده است.
+        </p>
+        <p style="margin-top:14px">
+          اتم‌ها بسیار کوچک‌اند؛ به همین دلیل برای مطالعه آن‌ها از مدل‌های
+          علمی استفاده می‌کنیم. تصویر بالا یک نمایش ساده‌شده از اتم است.
+        </p>
+      </div>
+    </section>
+
+    <!-- اجزای اتم -->
+    <section class="container lesson-section" id="particles">
+      <div class="section-heading">
+        <small>LESSON 02</small>
+        <h2>سه ذره مهم در اتم</h2>
+        <p>پروتون، نوترون و الکترون سه ذره اصلی در مدل ساده اتم هستند.</p>
       </div>
 
+      <div class="parts-grid">
+        <article class="part-card proton">
+          <div class="particle">+</div>
+          <h3>پروتون</h3>
+          <p>
+            پروتون ذره‌ای با بار الکتریکی مثبت است که در هسته اتم قرار دارد.
+            تعداد پروتون‌ها نوع عنصر را مشخص می‌کند.
+          </p>
+          <span class="tag">بار مثبت</span>
+        </article>
+
+        <article class="part-card neutron">
+          <div class="particle">0</div>
+          <h3>نوترون</h3>
+          <p>
+            نوترون ذره‌ای بدون بار الکتریکی است که همراه پروتون‌ها در هسته
+            قرار دارد و در جرم اتم نقش دارد.
+          </p>
+          <span class="tag">بدون بار</span>
+        </article>
+
+        <article class="part-card electron-card">
+          <div class="particle">−</div>
+          <h3>الکترون</h3>
+          <p>
+            الکترون ذره‌ای با بار منفی است که در ناحیه اطراف هسته قرار دارد.
+            جرم آن بسیار کمتر از پروتون و نوترون است.
+          </p>
+          <span class="tag">بار منفی</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- عدد اتمی و جرمی -->
+    <section class="container lesson-section">
+      <div class="section-heading">
+        <small>LESSON 03</small>
+        <h2>عدد اتمی و عدد جرمی</h2>
+        <p>با شمردن ذرات هسته می‌توانیم اطلاعات مهمی درباره اتم به دست آوریم.</p>
+      </div>
+
+      <div class="number-grid">
+        <div class="number-box">
+          <h3>عدد اتمی (Z)</h3>
+          <p>
+            عدد اتمی برابر با تعداد پروتون‌های هسته است.
+            این عدد مشخص می‌کند اتم متعلق به کدام عنصر است.
+          </p>
+          <div class="formula">Z = Number of protons</div>
+        </div>
+
+        <div class="number-box">
+          <h3>عدد جرمی (A)</h3>
+          <p>
+            عدد جرمی از مجموع تعداد پروتون‌ها و نوترون‌های هسته به دست می‌آید.
+          </p>
+          <div class="formula">A = protons + neutrons</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- آزمایشگاه -->
+    <section class="container lesson-section" id="laboratory">
+      <div class="section-heading">
+        <small>INTERACTIVE LAB</small>
+        <h2>آزمایشگاه ساخت اتم</h2>
+        <p>با دکمه‌ها تعداد ذرات را تغییر بده و نتیجه را مشاهده کن!</p>
+      </div>
+
+      <div class="info-panel lab">
+        <div class="lab-controls">
+          <div class="control-row">
+            <strong>🔴 پروتون</strong>
+            <div class="control-actions">
+              <button onclick="changeParticle('protons',-1)" aria-label="کم کردن پروتون">−</button>
+              <span class="count" id="protons">1</span>
+              <button onclick="changeParticle('protons',1)" aria-label="افزودن پروتون">+</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <strong>⚪ نوترون</strong>
+            <div class="control-actions">
+              <button onclick="changeParticle('neutrons',-1)" aria-label="کم کردن نوترون">−</button>
+              <span class="count" id="neutrons">0</span>
+              <button onclick="changeParticle('neutrons',1)" aria-label="افزودن نوترون">+</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <strong>🔵 الکترون</strong>
+            <div class="control-actions">
+              <button onclick="changeParticle('electrons',-1)" aria-label="کم کردن الکترون">−</button>
+              <span class="count" id="electrons">1</span>
+              <button onclick="changeParticle('electrons',1)" aria-label="افزودن الکترون">+</button>
+            </div>
+          </div>
+
+          <button class="reset-btn" onclick="resetAtom()">بازنشانی اتم</button>
+        </div>
+
+        <div class="lab-result" aria-live="polite">
+          <div class="element-symbol" id="symbol">H</div>
+          <div class="element-name" id="elementName">هیدروژن</div>
+          <div class="result-line" id="atomicNumber">عدد اتمی: 1</div>
+          <div class="result-line" id="massNumber">عدد جرمی: 1</div>
+          <div class="result-line" id="charge">بار الکتریکی: 0 (خنثی)</div>
+          <div class="result-line" id="atomType">نوع ذره: اتم خنثی</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- آزمون -->
+    <section class="container lesson-section" id="quiz">
+      <div class="section-heading">
+        <small>QUICK QUIZ</small>
+        <h2>آزمون کوتاه</h2>
+        <p>ببین چقدر از درس ساختار اتم را یاد گرفته‌ای.</p>
+      </div>
+
+      <div class="info-panel">
+        <div class="quiz-list">
+
+          <div class="question" data-correct="1">
+            <h3>۱. کدام ذره بار مثبت دارد؟</h3>
+            <button class="answer" data-option="0">الکترون</button>
+            <button class="answer" data-option="1">پروتون</button>
+            <button class="answer" data-option="2">نوترون</button>
+          </div>
+
+          <div class="question" data-correct="2">
+            <h3>۲. کدام ذره بار الکتریکی ندارد؟</h3>
+            <button class="answer" data-option="0">پروتون</button>
+            <button class="answer" data-option="1">الکترون</button>
+            <button class="answer" data-option="2">نوترون</button>
+          </div>
+
+          <div class="question" data-correct="0">
+            <h3>۳. عدد اتمی برابر با چیست؟</h3>
+            <button class="answer" data-option="0">تعداد پروتون‌ها</button>
+            <button class="answer" data-option="1">تعداد نوترون‌ها</button>
+            <button class="answer" data-option="2">مجموع الکترون‌ها و نوترون‌ها</button>
+          </div>
+
+          <div class="question" data-correct="1">
+            <h3>۴. عدد جرمی از مجموع کدام ذرات به دست می‌آید؟</h3>
+            <button class="answer" data-option="0">پروتون و الکترون</button>
+            <button class="answer" data-option="1">پروتون و نوترون</button>
+            <button class="answer" data-option="2">نوترون و الکترون</button>
+          </div>
+
+        </div>
+
+        <div class="quiz-result" id="quizResult">هنوز به هیچ سؤالی پاسخ نداده‌ای.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="font-size:25px;color:#75dfff;font-weight:bold">⚛ ATOMIST</div>
+      <p>با علم، دنیای اطرافمان را بهتر بشناسیم.</p>
+      <p><a href="index.html">بازگشت به صفحه اصلی</a></p>
     </div>
+  </footer>
 
-    <h3>پروتون چیست؟</h3>
+  <script>
+    // اطلاعات عناصر از هیدروژن تا کلسیم
+    const elements = [
+      null,
+      {symbol:"H", name:"هیدروژن"},
+      {symbol:"He", name:"هلیم"},
+      {symbol:"Li", name:"لیتیم"},
+      {symbol:"Be", name:"بریلیم"},
+      {symbol:"B", name:"بور"},
+      {symbol:"C", name:"کربن"},
+      {symbol:"N", name:"نیتروژن"},
+      {symbol:"O", name:"اکسیژن"},
+      {symbol:"F", name:"فلوئور"},
+      {symbol:"Ne", name:"نئون"},
+      {symbol:"Na", name:"سدیم"},
+      {symbol:"Mg", name:"منیزیم"},
+      {symbol:"Al", name:"آلومینیوم"},
+      {symbol:"Si", name:"سیلیسیم"},
+      {symbol:"P", name:"فسفر"},
+      {symbol:"S", name:"گوگرد"},
+      {symbol:"Cl", name:"کلر"},
+      {symbol:"Ar", name:"آرگون"},
+      {symbol:"K", name:"پتاسیم"},
+      {symbol:"Ca", name:"کلسیم"}
+    ];
 
-    <p>
-      پروتون ذره‌ای با بار الکتریکی مثبت است
-      که در هسته اتم قرار دارد.
-      تعداد پروتون‌ها نوع عنصر را مشخص می‌کند.
-    </p>
+    const atom = {
+      protons: 1,
+      neutrons: 0,
+      electrons: 1
+    };
 
-    <h3>نوترون چیست؟</h3>
+    function changeParticle(type, amount) {
+      atom[type] = Math.max(0, Math.min(20, atom[type] + amount));
+      updateAtom();
+    }
 
-    <p>
-      نوترون ذره‌ای بدون بار الکتریکی است
-      که در هسته اتم قرار دارد.
-      تعداد نوترون‌ها ممکن است در اتم‌های یک عنصر متفاوت باشد.
-    </p>
+    function resetAtom() {
+      atom.protons = 1;
+      atom.neutrons = 0;
+      atom.electrons = 1;
+      updateAtom();
+    }
 
-    <h3>الکترون چیست؟</h3>
+    function updateAtom() {
+      document.getElementById("protons").textContent = atom.protons;
+      document.getElementById("neutrons").textContent = atom.neutrons;
+      document.getElementById("electrons").textContent = atom.electrons;
 
-    <p>
-      الکترون ذره‌ای با بار الکتریکی منفی است
-      که در ناحیه‌ای پیرامون هسته حضور دارد.
-    </p>
-  </section>
+      const z = atom.protons;
+      const a = atom.protons + atom.neutrons;
+      const charge = atom.protons - atom.electrons;
 
-  <section>
-    <h2>۴. هسته اتم چیست؟</h2>
+      const element = elements[z];
 
-    <p>
-      هسته بخش مرکزی اتم است.
-      پروتون‌ها و نوترون‌ها در هسته قرار دارند.
-      تقریباً تمام جرم اتم در هسته متمرکز شده است.
-    </p>
-  </section>
+      document.getElementById("symbol").textContent =
+        element ? element.symbol : "?";
 
-  <section>
-    <h2>۵. عدد اتمی و عدد جرمی</h2>
+      document.getElementById("elementName").textContent =
+        element ? element.name : "عنصر ناشناخته";
 
-    <h3>عدد اتمی</h3>
+      document.getElementById("atomicNumber").textContent =
+        "عدد اتمی: " + z;
 
-    <p>
-      عدد اتمی برابر تعداد پروتون‌های موجود در هسته اتم است.
-      این عدد هویت عنصر را مشخص می‌کند.
-    </p>
+      document.getElementById("massNumber").textContent =
+        "عدد جرمی: " + a;
 
-    <h3>عدد جرمی</h3>
+      let chargeText = charge === 0
+        ? "0 (خنثی)"
+        : charge > 0
+          ? "+" + charge + " (مثبت)"
+          : charge + " (منفی)";
 
-    <p>
-      عدد جرمی برابر مجموع تعداد پروتون‌ها و نوترون‌های هسته است.
-    </p>
+      document.getElementById("charge").textContent =
+        "بار الکتریکی: " + chargeText;
 
-    <div class="formula">
-      عدد جرمی = پروتون + نوترون
-    </div>
+      document.getElementById("atomType").textContent =
+        charge === 0 ? "نوع ذره: اتم خنثی" :
+        charge > 0 ? "نوع ذره: یون مثبت" :
+        "نوع ذره: یون منفی";
+    }
 
-    <p>
-      برای مثال، کربن-۱۲ دارای ۶ پروتون و ۶ نوترون است.
-      بنابراین عدد اتمی آن ۶ و عدد جرمی آن ۱۲ است.
-    </p>
-  </section>
+    // آزمون: هر سؤال فقط یک بار امتیاز می‌گیرد
+    let score = 0;
+    let answered = 0;
 
-  <section>
-    <h2>۶. اتم خنثی چیست؟</h2>
+    document.querySelectorAll(".question").forEach(question => {
+      const buttons = question.querySelectorAll(".answer");
+      const correct = question.dataset.correct;
 
-    <p>
-      در یک اتم خنثی، تعداد پروتون‌ها و الکترون‌ها برابر است.
-      به همین دلیل بار مثبت و منفی یکدیگر را خنثی می‌کنند
-      و بار الکتریکی کل اتم صفر می‌شود.
-    </p>
-  </section>
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          if (question.dataset.answered === "true") return;
 
-  <section>
-    <h2>۷. پرسش‌های متداول</h2>
+          question.dataset.answered = "true";
+          answered++;
 
-    <div class="question">
-      <strong>آیا همه اتم‌ها تعداد پروتون یکسان دارند؟</strong>
-      <p>
-        خیر. تعداد پروتون‌ها در هر عنصر متفاوت است.
-      </p>
-    </div>
+          if (button.dataset.option === correct) {
+            button.classList.add("correct");
+            score++;
+          } else {
+            button.classList.add("wrong");
+            buttons.forEach(item => {
+              if (item.dataset.option === correct) {
+                item.classList.add("correct");
+              }
+            });
+          }
 
-    <div class="question">
-      <strong>آیا نوترون بار الکتریکی دارد؟</strong>
-      <p>
-        خیر. نوترون از نظر الکتریکی خنثی است.
-      </p>
-    </div>
+          document.getElementById("quizResult").textContent =
+            answered === 4
+              ? "نتیجه نهایی: " + score + " از 4 پاسخ درست!"
+              : "تا اینجا " + score + " پاسخ درست از " + answered + " سؤال.";
+        });
+      });
+    });
 
-    <div class="question">
-      <strong>چرا اتم معمولاً خنثی است؟</strong>
-      <p>
-        چون تعداد پروتون‌ها و الکترون‌های آن برابر است.
-      </p>
-    </div>
-
-    <div class="question">
-      <strong>آیا هسته در مرکز اتم قرار دارد؟</strong>
-      <p>
-        بله. هسته در مرکز اتم قرار گرفته است.
-      </p>
-    </div>
-  </section>
-
-  <section style="text-align:center">
-    <h2>یادگیری بیشتر در Atomist</h2>
-
-    <p>
-      برای آشنایی با عناصر شیمیایی و ویژگی‌های آن‌ها
-      به جدول تناوبی مراجعه کن.
-    </p>
-
-    <a class="home-link" href="index.html">
-      بازگشت به صفحه اصلی و جدول تناوبی
-    </a>
-  </section>
-
-</main>
-
-<footer>
-  © Atomist | دنیای اتم‌ها و شیمی
-</footer>
+    updateAtom();
+  </script>
 
 </body>
 </html>
