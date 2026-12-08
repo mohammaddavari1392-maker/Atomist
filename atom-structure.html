@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>ساختار اتم چیست؟ پروتون، نوترون و الکترون | Atomist</title>
+
+  <meta name="description" content="با ساختار اتم، هسته، پروتون، نوترون و الکترون به زبان ساده آشنا شوید. آموزش شیمی در Atomist.">
+
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://mohammaddavari1392-maker.github.io/Atomist/atom-structure.html">
+
+  <meta name="theme-color" content="#08152f">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #071329;
+      color: #edf4ff;
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 2;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    header {
+      background: #102344;
+      padding: 18px;
+      border-bottom: 2px solid #287bd1;
+    }
+
+    header a {
+      color: #54d6e8;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 15px;
+      background: linear-gradient(135deg, #102d54, #071329);
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      color: #58a6ff;
+    }
+
+    .hero p {
+      color: #c5d7ed;
+      font-size: 17px;
+    }
+
+    section {
+      background: #102344;
+      margin: 25px 0;
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid #24446e;
+    }
+
+    h2 {
+      color: #54d6e8;
+      border-bottom: 1px solid #31547c;
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      color: #83c4ff;
+    }
+
+    p, li {
+      color: #d0def0;
+    }
+
+    .particles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .particle {
+      background: #18365e;
+      text-align: center;
+      padding: 18px 10px;
+      border-radius: 12px;
+    }
+
+    .particle strong {
+      display: block;
+      font-size: 19px;
+      color: white;
+    }
+
+    .particle span {
+      color: #c5d7ed;
+      font-size: 14px;
+    }
+
+    .proton {
+      border-top: 4px solid #ff7777;
+    }
+
+    .neutron {
+      border-top: 4px solid #aab8ca;
+    }
+
+    .electron {
+      border-top: 4px solid #55c8ff;
+    }
+
+    .atom {
+      width: 230px;
+      height: 230px;
+      margin: 25px auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 220px;
+      height: 95px;
+      border: 2px solid #58a6ff;
+      border-radius: 50%;
+    }
+
+    .orbit.one {
+      transform: rotate(0deg);
+    }
+
+    .orbit.two {
+      transform: rotate(60deg);
+    }
+
+    .orbit.three {
+      transform: rotate(-60deg);
+    }
+
+    .nucleus {
+      width: 65px;
+      height: 65px;
+      background: #287bd1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: bold;
+      z-index: 2;
+      box-shadow: 0 0 25px #287bd1;
+    }
+
+    .note {
+      background: #18365e;
+      padding: 15px;
+      border-right: 4px solid #54d6e8;
+      border-radius: 8px;
+    }
+
+    .formula {
+      text-align: center;
+      font-size: 22px;
+      color: #54d6e8;
+      padding: 15px;
+      background: #071329;
+      border-radius: 10px;
+    }
+
+    .question {
+      background: #18365e;
+      margin: 12px 0;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .question strong {
+      color: #58a6ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #9eb4d1;
+      border-top: 1px solid #24446e;
+    }
+
+    .home-link {
+      display: inline-block;
+      background: #287bd1;
+      color: white;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 9px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .particles {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 27px;
+      }
+
+      section {
+        padding: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <a href="index.html">⚛ ATOMIST</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <h1>ساختار اتم چیست؟</h1>
+    <p>
+      سفری جذاب به دنیای کوچک اتم‌ها و ذرات سازنده ماده
+    </p>
+  </div>
+</div>
+
+<main class="container">
+
+  <section>
+    <h2>۱. اتم چیست؟</h2>
+
+    <p>
+      اتم یکی از واحدهای بنیادی سازنده ماده است.
+      تمام مواد اطراف ما از اتم‌ها ساخته شده‌اند.
+      اتم از یک هسته مرکزی و الکترون‌هایی در اطراف آن تشکیل شده است.
+    </p>
+  </section>
+
+  <section>
+    <h2>۲. شکل ساده ساختار اتم</h2>
+
+    <div class="atom">
+      <div class="orbit one"></div>
+      <div class="orbit two"></div>
+      <div class="orbit three"></div>
+      <div class="nucleus">هسته</div>
+    </div>
+
+    <p class="note">
+      توجه: این شکل فقط یک مدل آموزشی ساده است.
+      در واقعیت، الکترون‌ها مانند سیاره‌ها در مسیرهای ثابت
+      به دور هسته حرکت نمی‌کنند.
+    </p>
+  </section>
+
+  <section>
+    <h2>۳. ذرات سازنده اتم</h2>
+
+    <p>
+      سه ذره مهم در ساختار ساده اتم عبارت‌اند از:
+    </p>
+
+    <div class="particles">
+
+      <div class="particle proton">
+        <strong>پروتون</strong>
+        <span>بار الکتریکی مثبت (+)</span>
+      </div>
+
+      <div class="particle neutron">
+        <strong>نوترون</strong>
+        <span>بدون بار الکتریکی (۰)</span>
+      </div>
+
+      <div class="particle electron">
+        <strong>الکترون</strong>
+        <span>بار الکتریکی منفی (-)</span>
+      </div>
+
+    </div>
+
+    <h3>پروتون چیست؟</h3>
+
+    <p>
+      پروتون ذره‌ای با بار الکتریکی مثبت است
+      که در هسته اتم قرار دارد.
+      تعداد پروتون‌ها نوع عنصر را مشخص می‌کند.
+    </p>
+
+    <h3>نوترون چیست؟</h3>
+
+    <p>
+      نوترون ذره‌ای بدون بار الکتریکی است
+      که در هسته اتم قرار دارد.
+      تعداد نوترون‌ها ممکن است در اتم‌های یک عنصر متفاوت باشد.
+    </p>
+
+    <h3>الکترون چیست؟</h3>
+
+    <p>
+      الکترون ذره‌ای با بار الکتریکی منفی است
+      که در ناحیه‌ای پیرامون هسته حضور دارد.
+    </p>
+  </section>
+
+  <section>
+    <h2>۴. هسته اتم چیست؟</h2>
+
+    <p>
+      هسته بخش مرکزی اتم است.
+      پروتون‌ها و نوترون‌ها در هسته قرار دارند.
+      تقریباً تمام جرم اتم در هسته متمرکز شده است.
+    </p>
+  </section>
+
+  <section>
+    <h2>۵. عدد اتمی و عدد جرمی</h2>
+
+    <h3>عدد اتمی</h3>
+
+    <p>
+      عدد اتمی برابر تعداد پروتون‌های موجود در هسته اتم است.
+      این عدد هویت عنصر را مشخص می‌کند.
+    </p>
+
+    <h3>عدد جرمی</h3>
+
+    <p>
+      عدد جرمی برابر مجموع تعداد پروتون‌ها و نوترون‌های هسته است.
+    </p>
+
+    <div class="formula">
+      عدد جرمی = پروتون + نوترون
+    </div>
+
+    <p>
+      برای مثال، کربن-۱۲ دارای ۶ پروتون و ۶ نوترون است.
+      بنابراین عدد اتمی آن ۶ و عدد جرمی آن ۱۲ است.
+    </p>
+  </section>
+
+  <section>
+    <h2>۶. اتم خنثی چیست؟</h2>
+
+    <p>
+      در یک اتم خنثی، تعداد پروتون‌ها و الکترون‌ها برابر است.
+      به همین دلیل بار مثبت و منفی یکدیگر را خنثی می‌کنند
+      و بار الکتریکی کل اتم صفر می‌شود.
+    </p>
+  </section>
+
+  <section>
+    <h2>۷. پرسش‌های متداول</h2>
+
+    <div class="question">
+      <strong>آیا همه اتم‌ها تعداد پروتون یکسان دارند؟</strong>
+      <p>
+        خیر. تعداد پروتون‌ها در هر عنصر متفاوت است.
+      </p>
+    </div>
+
+    <div class="question">
+      <strong>آیا نوترون بار الکتریکی دارد؟</strong>
+      <p>
+        خیر. نوترون از نظر الکتریکی خنثی است.
+      </p>
+    </div>
+
+    <div class="question">
+      <strong>چرا اتم معمولاً خنثی است؟</strong>
+      <p>
+        چون تعداد پروتون‌ها و الکترون‌های آن برابر است.
+      </p>
+    </div>
+
+    <div class="question">
+      <strong>آیا هسته در مرکز اتم قرار دارد؟</strong>
+      <p>
+        بله. هسته در مرکز اتم قرار گرفته است.
+      </p>
+    </div>
+  </section>
+
+  <section style="text-align:center">
+    <h2>یادگیری بیشتر در Atomist</h2>
+
+    <p>
+      برای آشنایی با عناصر شیمیایی و ویژگی‌های آن‌ها
+      به جدول تناوبی مراجعه کن.
+    </p>
+
+    <a class="home-link" href="index.html">
+      بازگشت به صفحه اصلی و جدول تناوبی
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  © Atomist | دنیای اتم‌ها و شیمی
+</footer>
+
+</body>
+</html>
