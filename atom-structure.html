@@ -1,1032 +1,318 @@
-
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="navy">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="آموزش کامل ساختار اتم، پروتون، نوترون، الکترون، عدد اتمی و عدد جرمی همراه با آزمایشگاه تعاملی سه‌بعدی.">
+  <meta name="theme-color" content="#071426">
   <title>آموزش ساختار اتم | ATOMIST</title>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    
-/* =================================
-   ATOMIST - 3D DESIGN UPGRADE
-================================= */
-
-/* عمق کلی محیط */
-.hero-visual {
-  perspective: 1100px;
-  perspective-origin: center;
-}
-
-.atom-stage {
-  transform-style: preserve-3d;
-  animation: atomFloating 6s ease-in-out infinite;
-}
-
-@keyframes atomFloating {
-  0%, 100% {
-    transform: rotateX(8deg) rotateY(-8deg) translateY(0);
-  }
-  50% {
-    transform: rotateX(-7deg) rotateY(8deg) translateY(-15px);
-  }
-}
-
-/* هسته کروی */
-.nucleus {
-  transform: translateZ(45px);
-  background:
-    radial-gradient(circle at 28% 22%, #ffffff 0%, #a8e8ff 8%, #2699ff 28%, #0750ba 65%, #03102e 100%);
-  box-shadow:
-    inset -13px -15px 20px #00133d,
-    inset 7px 7px 14px #ffffffaa,
-    0 0 25px #20aaff,
-    0 0 65px #087cffaa;
-}
-
-.nucleus::before {
-  background:
-    radial-gradient(circle at 28% 22%, #fff 0%, #ffb4c0 12%, #ff526e 35%, #9d103f 100%);
-  box-shadow:
-    inset -6px -7px 9px #5d0929,
-    inset 4px 4px 8px #fff9,
-    0 0 20px #ff426e;
-  transform: translateZ(18px);
-}
-
-.nucleus::after {
-  background:
-    radial-gradient(circle at 28% 22%, #fff 0%, #b8edff 12%, #299aff 40%, #032b67 100%);
-  box-shadow:
-    inset -6px -7px 9px #001b4b,
-    inset 4px 4px 8px #fff9,
-    0 0 20px #27bfff;
-  transform: translateZ(25px);
-}
-
-/* مدارهای فضایی */
-.orbit {
-  border: 2px solid rgba(75, 210, 255, .9);
-  box-shadow:
-    0 0 9px #00aaff,
-    0 0 22px #008cff77,
-    inset 0 0 12px #008cff55;
-  transform-style: preserve-3d;
-  backface-visibility: visible;
-}
-
-.orbit.one {
-  animation: orbitOne 9s linear infinite;
-}
-
-.orbit.two {
-  animation: orbitTwo 13s linear infinite;
-}
-
-.orbit.three {
-  animation: orbitThree 11s linear infinite;
-}
-
-@keyframes orbitOne {
-  from {
-    transform: rotateX(65deg) rotateY(15deg) rotateZ(0deg);
-  }
-  to {
-    transform: rotateX(65deg) rotateY(15deg) rotateZ(360deg);
-  }
-}
-
-@keyframes orbitTwo {
-  from {
-    transform: rotateX(70deg) rotateY(-55deg) rotateZ(0deg);
-  }
-  to {
-    transform: rotateX(70deg) rotateY(-55deg) rotateZ(360deg);
-  }
-}
-
-@keyframes orbitThree {
-  from {
-    transform: rotateY(70deg) rotateX(15deg) rotateZ(0deg);
-  }
-  to {
-    transform: rotateY(70deg) rotateX(15deg) rotateZ(360deg);
-  }
-}
-
-/* الکترون‌های درخشان */
-.electron {
-  width: 20px;
-  height: 20px;
-  background:
-    radial-gradient(circle at 28% 22%, #fff 0%, #b9f8ff 15%, #31dfff 40%, #087cff 100%);
-  box-shadow:
-    inset -3px -4px 5px #003d9b,
-    inset 3px 3px 5px #fff,
-    0 0 15px #31dfff,
-    0 0 30px #087cff;
-}
-
-/* سکوی زیر اتم */
-.platform {
-  transform: rotateX(68deg) translateZ(-55px);
-  border-width: 3px;
-  box-shadow:
-    0 0 15px #008cff,
-    0 0 35px #008cff88,
-    inset 0 0 18px #00bfff55;
-}
-
-/* کارت‌های سه‌بعدی */
-.parts-grid {
-  perspective: 1200px;
-  perspective-origin: center;
-}
-
-.part-card {
-  position: relative;
-  transform: rotateY(-3deg) translateZ(0);
-  transform-style: preserve-3d;
-  background:
-    linear-gradient(145deg, #174778, #0a2445 55%, #041329);
-  border: 1px solid #35caff66;
-  box-shadow:
-    0 9px 0 #031025,
-    0 17px 28px #0008,
-    inset 0 1px 0 #ffffff33;
-  transition: transform .35s ease, box-shadow .35s ease;
-}
-
-.part-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border-top: 2px solid #55dfff88;
-  pointer-events: none;
-}
-
-.part-card:hover {
-  transform: translateY(-12px) rotateY(5deg) rotateX(-3deg);
-  box-shadow:
-    0 13px 0 #031025,
-    0 25px 38px #0009,
-    0 0 28px #008cff55;
-}
-
-/* گوی‌های پروتون و نوترون و الکترون */
-.particle {
-  transform: translateZ(25px);
-  box-shadow:
-    inset -8px -10px 12px #001a4c88,
-    inset 5px 5px 9px #ffffff88,
-    0 10px 18px #0008,
-    0 0 22px currentColor;
-}
-
-/* پنل‌های آموزشی */
-.info-panel,
-.number-box {
-  position: relative;
-  background:
-    linear-gradient(145deg, #123b68, #081d39 55%, #041329);
-  border: 1px solid #31bfff66;
-  box-shadow:
-    0 9px 0 #020b19,
-    0 18px 30px #0007,
-    inset 0 1px 0 #ffffff22;
-  transition: box-shadow .3s ease, border-color .3s ease;
-}
-
-.info-panel:hover,
-.number-box:hover {
-  border-color: #31dfff;
-  box-shadow:
-    0 9px 0 #020b19,
-    0 22px 35px #0008,
-    0 0 22px #008cff44;
-}
-
-/* آزمایشگاه علمی سه‌بعدی */
-.lab-result {
-  transform: perspective(900px) rotateY(-4deg);
-  background:
-    radial-gradient(circle at 50% 20%, #15518b, #071c39 65%, #020d20);
-  box-shadow:
-    0 10px 0 #020b19,
-    0 20px 35px #0008,
-    inset 0 0 35px #087cff33;
-}
-
-.element-symbol {
-  text-shadow:
-    0 2px 0 #0755a4,
-    0 5px 0 #063d83,
-    0 9px 18px #0009,
-    0 0 30px #18baff;
-}
-
-/* دکمه‌های برجسته */
-.control-actions button {
-  box-shadow:
-    0 4px 0 #032957,
-    0 7px 12px #0007,
-    inset 0 1px 3px #ffffff55;
-  transition: .2s;
-}
-
-.control-actions button:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #032957;
-}
-
-/* آزمون با ظاهر برجسته */
-.question {
-  background: linear-gradient(145deg, #102f55, #06162d);
-  box-shadow:
-    0 6px 0 #020b19,
-    0 12px 20px #0005;
-  transition: transform .25s, border-color .25s;
-}
-
-.question:hover {
-  transform: translateY(-4px);
-  border-color: #31dfff;
-}
-
-.answer {
-  transition: .2s;
-}
-
-.answer:hover {
-  transform: translateX(-4px);
-  box-shadow: 0 0 15px #008cff44;
-}
-
-/* موبایل */
-@media (max-width: 800px) {
-  .atom-stage {
-    animation-duration: 8s;
-  }
-
-  .part-card,
-  .lab-result {
-    transform: none;
-  }
-
-  .part-card:hover,
-  .question:hover {
-    transform: translateY(-4px);
-  }
-}
-
-/* کاهش حرکت برای افرادی که ترجیح می‌دهند */
-@media (prefers-reduced-motion: reduce) {
-  .atom-stage,
-  .orbit {
-    animation: none !important;
-  }
-}
+    /* ===== اتم‌شناس — صفحه ساختار اتم (هماهنگ با صفحه اصلی) ===== */
+    @property --t { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
     :root {
-      --navy: #030d20;
-      --navy2: #071a35;
-      --blue: #087cff;
-      --cyan: #31dfff;
-      --white: #f2f8ff;
-      --muted: #b8cce4;
-      --panel: rgba(10, 35, 69, .78);
-      --line: rgba(55, 190, 255, .25);
+      --bg: #071426; --bg2: #0B1930; --card: #102544; --card2: #142D4D;
+      --fg: #eaf3ff; --mut: #9fb8d8; --bd: #25477a;
+      --ac: #3b9bff; --ac2: #22d3ee; --glow: rgba(59, 155, 255, .45); --orb: #ffffff;
+      --p: #38bdf8; --n: #fb923c; --e: #ff4d6d; --good: #34d399; --bad: #ff6b6b;
+      --sh: 0 1px 0 rgba(255,255,255,.08) inset, 0 10px 24px rgba(2,8,20,.5), 0 2px 6px rgba(2,8,20,.5);
+      --edge: #061226;
+      box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
     }
+    :root[data-theme="deep"] { --bg: #030b17; --bg2: #06142a; --card: #08172e; --card2: #0b1f3d; --bd: #17335a; --ac: #2f8bff; --glow: rgba(47,139,255,.4); --mut: #8fa9cc; --edge: #030a16; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    * { box-sizing: border-box; }
     body {
-      font-family: Tahoma, Arial, sans-serif;
-      background:
-        radial-gradient(ellipse at 15% 20%, #07336a 0, transparent 35%),
-        radial-gradient(ellipse at 90% 60%, #06254b 0, transparent 35%),
-        var(--navy);
-      color: var(--white);
-      line-height: 1.9;
-      overflow-x: hidden;
+      margin: 0; min-height: 100%; color: var(--fg);
+      font-family: Vazirmatn, Tahoma, sans-serif; line-height: 1.9; overflow-x: hidden;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(59,155,255,.18), transparent 60%), radial-gradient(900px 500px at 0% 30%, rgba(34,211,238,.08), transparent 60%), linear-gradient(180deg, var(--bg2), var(--bg) 40%);
+      background-attachment: fixed; background-color: var(--bg);
     }
+    #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    header, main, footer { position: relative; z-index: 1; }
+    svg { display: block; }
+    a { color: inherit; }
+    .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .container { width: min(1000px, calc(100% - 24px)); margin: auto; }
 
-    a {
-      color: inherit;
+    /* ---------- دکمه‌ها (مثل صفحه اصلی) ---------- */
+    input, select, button { font: inherit; color: var(--fg); border-radius: 14px; }
+    button {
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid rgba(140,195,255,.35); padding: 9px 16px; font-weight: 600;
+      background: linear-gradient(180deg, #2b78e0, #174aa8);
+      box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 4px 0 #0c2c68, 0 9px 18px rgba(0,10,40,.45);
+      transition: transform .12s, box-shadow .12s, filter .2s; -webkit-tap-highlight-color: transparent;
     }
-
-    .container {
-      width: min(1160px, 92%);
-      margin: auto;
+    button:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 1px 0 #0c2c68, 0 2px 6px rgba(0,10,40,.5); }
+    button.sec, .back {
+      background: linear-gradient(180deg, #1b3a68, #122a4f); border-color: var(--bd);
+      box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 4px 0 #0a1b36, 0 9px 18px rgba(0,10,40,.4);
     }
+    a:focus-visible, button:focus-visible { outline: 3px solid #7be8ff; outline-offset: 2px; }
+    .skip { position: absolute; top: -60px; right: 12px; z-index: 50; padding: 8px 16px; border-radius: 10px; background: var(--ac); color: #fff; text-decoration: none; transition: top .2s; }
+    .skip:focus { top: 8px; }
 
-    /* نوار بالای سایت */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(2, 12, 29, .88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
+    /* ---------- سربرگ (مثل صفحه اصلی) ---------- */
+    header {
+      margin: max(10px, env(safe-area-inset-top, 0px)) auto 0; max-width: 1000px; padding: 60px 20px 18px; text-align: center;
+      border-radius: 0 0 28px 28px; overflow: hidden;
+      background: linear-gradient(160deg, #16396b 0%, #0e2a52 45%, #0a1d3b 100%);
+      border: 1px solid rgba(110,170,255,.28); border-top: 0;
+      box-shadow: var(--sh), 0 20px 50px rgba(0,10,40,.5), 0 0 40px rgba(59,155,255,.12);
     }
+    :root[data-theme="deep"] header { background: linear-gradient(160deg, #0f2a52 0%, #091d3c 45%, #06142a 100%); }
+    header::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.1), transparent 35%); pointer-events: none; }
+    .hbg { position: absolute; inset-inline-start: -30px; top: 50%; width: 260px; height: 260px; margin-top: -130px; opacity: .5; pointer-events: none; }
+    .hbg g { transform-origin: 130px 130px; animation: spin 30s linear infinite; }
+    .hbg g.r { animation-duration: 46s; animation-direction: reverse; }
+    header h1 { margin: 0; font-size: clamp(34px, 8vw, 54px); font-weight: 800; letter-spacing: -.5px; line-height: 1.4; background: linear-gradient(180deg, #fff 10%, #9fd4ff 55%, #4cc3ff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 14px rgba(34,160,255,.45)); }
+    header p { margin: 0; color: #b7d3f5; font-size: clamp(13px, 3.4vw, 16px); }
+    .tt, .back { position: absolute; top: 14px; z-index: 2; padding: 8px 12px; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 600; border: 1px solid var(--bd); border-radius: 14px; }
+    .tt { inset-inline-end: 14px; }
+    .back { inset-inline-start: 14px; transition: transform .12s, box-shadow .12s, filter .2s; }
+    .back:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .back:active { transform: translateY(3px); box-shadow: 0 1px 0 #0a1b36; }
+    .tt span { display: none; } @media (min-width: 520px) { .tt span { display: inline; } }
+    .hide-s { display: none; } @media (min-width: 520px) { .hide-s { display: inline; } }
+    .nav-links { position: relative; z-index: 2; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .nav-links a { padding: 3px 14px; font-size: 13.5px; text-decoration: none; color: var(--fg); border-radius: 999px; background: linear-gradient(180deg, #143059, #0e2446); border: 1px solid var(--bd); box-shadow: 0 3px 0 #08162c, 0 6px 12px rgba(0,0,0,.3); transition: transform .12s, border-color .2s; }
+    .nav-links a:hover { transform: translateY(-2px); border-color: #7be8ff; }
+    .nav-links a.active { border-color: #7be8ff; background: linear-gradient(180deg, #1d4a86, #133868); box-shadow: 0 0 0 2px rgba(123,232,255,.3), 0 3px 0 #08162c; }
 
-    .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #a9d8ff;
-      text-decoration: none;
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
-
-    .brand-mark {
-      color: var(--cyan);
-      font-size: 38px;
-      text-shadow: 0 0 18px var(--blue);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      transition: .25s;
-    }
-
-    .nav-links a:hover {
-      color: var(--cyan);
-    }
-
-    .home-link {
-      padding: 9px 18px;
-      border: 1px solid var(--cyan);
-      border-radius: 30px;
-      color: white !important;
-      box-shadow: 0 0 14px #008cff55;
-    }
-
-    /* بخش معرفی */
-    .hero {
-      min-height: 610px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 35px;
-      padding: 55px 0 65px;
-    }
-
-    .hero-visual {
-      min-height: 440px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      perspective: 900px;
-    }
-
-    .atom-stage {
-      width: min(430px, 90vw);
-      aspect-ratio: 1;
-      position: relative;
-      display: grid;
-      place-items: center;
-      transform-style: preserve-3d;
-      filter: drop-shadow(0 0 35px #007bff55);
-    }
-
-    .atom-glow {
-      position: absolute;
-      width: 48%;
-      height: 48%;
-      border-radius: 50%;
-      background: #087cff;
-      filter: blur(75px);
-      opacity: .25;
-    }
-
-    .nucleus {
-      position: absolute;
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #fff, #2d9dff 24%, #0750ba 65%, #031b50);
-      box-shadow: 0 0 30px #20aaff, 0 0 70px #087cff99;
-      z-index: 4;
-      animation: nucleusPulse 3s ease-in-out infinite;
-    }
-
-    .nucleus::before,
-    .nucleus::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      width: 53px;
-      height: 53px;
-      background: radial-gradient(circle at 30% 25%, #fff, #ff8191 25%, #c51c51 70%, #5d0c38);
-      box-shadow: 0 0 15px #ff426e;
-    }
-
-    .nucleus::before {
-      top: 12px;
-      left: -20px;
-    }
-
-    .nucleus::after {
-      bottom: 4px;
-      right: -17px;
-      background: radial-gradient(circle at 30% 25%, #fff, #6ccaff 25%, #075ec6 70%, #032b67);
-      box-shadow: 0 0 15px #27bfff;
-    }
-
-    .orbit {
-      position: absolute;
-      width: 92%;
-      height: 34%;
-      border: 2px solid rgba(75, 190, 255, .9);
-      border-radius: 50%;
-      box-shadow: 0 0 12px #008cff88, inset 0 0 12px #008cff44;
-      transform-style: preserve-3d;
-    }
-
-    .orbit.one {
-      transform: rotate(25deg);
-    }
-
-    .orbit.two {
-      transform: rotate(-48deg);
-    }
-
-    .orbit.three {
-      transform: rotate(90deg);
-      width: 86%;
-      height: 32%;
-    }
-
-    .electron {
-      position: absolute;
-      top: 50%;
-      right: -9px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, white, #51eaff 35%, #087cff 75%);
-      box-shadow: 0 0 12px #31dfff, 0 0 25px #087cff;
-    }
-
-    .orbit.one .electron {
-      animation: electronGlow 2s infinite alternate;
-    }
-
-    .orbit.two .electron {
-      right: auto;
-      left: -9px;
-      animation: electronGlow 1.6s infinite alternate;
-    }
-
-    .orbit.three .electron {
-      animation: electronGlow 2.4s infinite alternate;
-    }
-
-    .platform {
-      position: absolute;
-      bottom: 2%;
-      width: 88%;
-      height: 55px;
-      border: 2px solid #168fff;
-      border-radius: 50%;
-      transform: rotateX(68deg);
-      box-shadow: 0 0 15px #008cff, 0 0 35px #008cff88;
-    }
-
-    .platform::before,
-    .platform::after {
-      content: "";
-      position: absolute;
-      inset: 9px 12%;
-      border: 2px solid #32dfff;
-      border-radius: 50%;
-      box-shadow: 0 0 15px #00bfff;
-    }
-
-    .platform::after {
-      inset: 19px 25%;
-      opacity: .6;
-    }
-
-    @keyframes nucleusPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-
-    @keyframes electronGlow {
-      from { filter: brightness(.8); }
-      to { filter: brightness(1.7); }
-    }
-
-    .hero-content .eyebrow {
-      color: var(--cyan);
-      font-size: 14px;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
-
+    /* ---------- بخش معرفی ---------- */
+    .hero { min-height: 560px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px; padding: 36px 0 50px; }
+    .hero-content .eyebrow { color: var(--ac2); font-size: 14px; letter-spacing: 1px; margin-bottom: 6px; }
     .hero-content h1 {
-      font-size: clamp(42px, 6vw, 72px);
-      line-height: 1.2;
-      color: #e8f5ff;
-      text-shadow: 0 0 25px #168fff88;
-      direction: ltr;
-      text-align: right;
-      margin-bottom: 15px;
+      font-size: clamp(46px, 7vw, 78px); line-height: 1.2; font-weight: 800; letter-spacing: 3px; direction: ltr; text-align: right; margin-bottom: 10px;
+      background: linear-gradient(180deg, #fff 10%, #9fd4ff 55%, #4cc3ff); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(34,160,255,.45));
     }
-
-    .hero-content h2 {
-      color: var(--cyan);
-      font-size: clamp(22px, 3vw, 31px);
-      margin-bottom: 18px;
-    }
-
-    .hero-content p {
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 570px;
-      margin-bottom: 28px;
-    }
-
+    .hero-content h2 { color: var(--ac2); font-size: clamp(22px, 3vw, 30px); margin-bottom: 16px; }
+    .hero-content p { color: var(--mut); font-size: 16px; max-width: 560px; margin-bottom: 26px; }
     .primary-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 25px;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 40px;
-      border: 1px solid #45e7ff;
-      background: linear-gradient(120deg, #078dff, #0644bd);
-      box-shadow: 0 0 22px #008cff77, 0 7px 0 #052b70;
-      transition: .25s;
+      display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px; text-decoration: none; font-weight: 600; border-radius: 16px; color: #032038;
+      border: 1px solid rgba(140,195,255,.35); background: linear-gradient(180deg, #22d3ee, #0a84c9);
+      box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 4px 0 #075a8a, 0 9px 20px rgba(0,150,220,.35);
+      transition: transform .12s, box-shadow .12s, filter .2s;
     }
+    .primary-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    .primary-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 1px 0 #075a8a; }
 
-    .primary-btn:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 30px #00cfff, 0 10px 0 #052b70;
+    /* مدل سه‌بعدی اتم */
+    .hero-visual { min-height: 450px; display: grid; place-items: center; position: relative; overflow: clip; }
+    .atom-scene { perspective: 1100px; perspective-origin: 50% 45%; }
+    .atom-stage { --size: min(420px, 86vw); width: var(--size); aspect-ratio: 1; position: relative; transform-style: preserve-3d; animation: atomFloat 8s ease-in-out infinite; }
+    .atom-glow { position: absolute; inset: 24%; border-radius: 50%; background: radial-gradient(circle, #2aa0ff 0, #087cff66 40%, transparent 70%); opacity: .5; }
+    .nucleus { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+    .nucleus::before { content: ""; position: absolute; width: 150px; height: 150px; left: -75px; top: -75px; border-radius: 50%; background: radial-gradient(circle, #4ab8ff77, transparent 70%); }
+    .nucleus span {
+      position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 50%;
+      transform: translate3d(var(--x), var(--y), var(--z));
+      background: radial-gradient(circle at 32% 26%, #fff 0, var(--l) 14%, var(--m) 48%, var(--d) 100%);
+      box-shadow: inset -5px -7px 10px #0007, inset 3px 3px 6px #fff6, 0 0 8px var(--g);
     }
-
-    /* نوار ویژگی‌ها */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 70px;
+    .nucleus .p { --l: #c9efff; --m: #38bdf8; --d: #0369a1; --g: #38bdf899; }
+    .nucleus .n { --l: #ffd9b3; --m: #fb923c; --d: #9a3412; --g: #fb923c99; }
+    .orbit { position: absolute; inset: var(--i, 0); transform-style: preserve-3d; transform: rotateZ(var(--z)) rotateX(var(--x)); }
+    .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--orb) 70%, transparent); box-shadow: 0 0 8px #38bdf8cc, inset 0 0 8px #38bdf877; }
+    .spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: spin var(--d) linear infinite; animation-delay: var(--dl); }
+    .pos { position: absolute; top: 50%; left: 100%; width: 0; height: 0; transform-style: preserve-3d; }
+    .pos.alt { left: 0; }
+    .electron {
+      position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 26%, #fff 0, #ffb3c1 16%, var(--e) 48%, #9f1239 100%);
+      box-shadow: inset -3px -4px 6px #4c0519aa, inset 2px 2px 4px #fff9, 0 0 8px var(--e);
+      animation: counter var(--d) linear infinite; animation-delay: var(--dl);
     }
+    .platform { position: absolute; bottom: 14px; left: 50%; width: min(400px, 82vw); height: 70px; margin-left: calc(min(400px, 82vw) / -2); pointer-events: none; }
+    .platform::before, .platform::after { content: ""; position: absolute; left: 0; right: 0; border-radius: 50%; border: 2px solid var(--ac); box-shadow: 0 0 18px var(--ac), 0 0 40px #008cff77, inset 0 0 22px #00bfff55; }
+    .platform::before { top: 0; bottom: 0; background: radial-gradient(ellipse, #0a3d7a99, #04132e00 70%); }
+    .platform::after { top: 12px; bottom: 12px; left: 16%; right: 16%; border-color: var(--ac2); }
 
-    .feature {
-      text-align: center;
-      padding: 22px 10px;
-      color: #cce6ff;
-      border-left: 1px solid var(--line);
+    @keyframes atomFloat { 0%, 100% { transform: rotateX(14deg) rotateY(-16deg) translateY(0); } 50% { transform: rotateX(-8deg) rotateY(16deg) translateY(-14px); } }
+    @keyframes spin { to { transform: rotateZ(360deg); } }
+    @keyframes counter {
+      from { transform: rotateZ(0deg) rotateX(calc(-1 * var(--x))) rotateZ(calc(-1 * var(--z))); }
+      to { transform: rotateZ(-360deg) rotateX(calc(-1 * var(--x))) rotateZ(calc(-1 * var(--z))); }
     }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(.94); } to { opacity: 1; transform: none; } }
+    @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.94) rotateX(6deg); } to { opacity: 1; transform: none; } }
+    @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    @keyframes symPop { 50% { transform: scale(1.12); } }
+    @keyframes specIn { from { opacity: 0; transform: translateY(10px) scale(.95); } }
 
-    .feature:last-child {
-      border-left: 0;
+    /* ---------- بخش‌های آموزشی ---------- */
+    section.lesson-section { padding: 40px 0; scroll-margin-top: 20px; }
+    .section-heading { text-align: center; margin-bottom: 26px; }
+    .section-heading small { color: var(--ac2); letter-spacing: 1px; }
+    .section-heading h2 { font-size: clamp(25px, 4vw, 34px); margin: 4px 0; color: #fff; }
+    .section-heading p { color: var(--mut); max-width: 700px; margin: auto; }
+
+    .info-panel, .number-box, .part-card, .question {
+      background: linear-gradient(160deg, var(--card2), var(--card)); border: 1px solid var(--bd); box-shadow: var(--sh);
     }
+    .info-panel { border-radius: 20px; padding: 22px; position: relative; }
+    .info-panel > p + p { margin-top: 12px; }
 
-    .feature span {
-      display: block;
-      color: var(--cyan);
-      font-size: 27px;
-      margin-bottom: 5px;
-    }
+    .parts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; perspective: 1200px; }
+    .part-card { position: relative; border-radius: 20px; padding: 22px; transform-style: preserve-3d; transition: transform .3s ease, box-shadow .3s ease, border-color .3s; box-shadow: var(--sh), 0 5px 0 var(--edge); }
+    .part-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 25% 0, rgba(255,255,255,.12), transparent 55%); pointer-events: none; }
+    @media (hover: hover) { .part-card:hover { transform: translateY(-8px) rotateY(6deg) rotateX(-3deg); border-color: #7be8ff; box-shadow: var(--sh), 0 5px 0 var(--edge), 0 0 26px var(--glow); } }
 
-    /* بخش‌های آموزشی */
-    section.lesson-section {
-      padding: 55px 0;
-      scroll-margin-top: 90px;
-    }
+    .particle { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; margin-bottom: 12px; font-size: 27px; font-weight: bold; color: #fff; text-shadow: 0 2px 4px #0008; box-shadow: inset -8px -10px 14px #0006, inset 5px 5px 9px #ffffff77, 0 10px 18px #0008, 0 0 22px var(--glow-c); }
+    .proton .particle { --glow-c: var(--p); background: radial-gradient(circle at 30% 25%, #fff, #7dd3fc 25%, #38bdf8 55%, #0369a1); }
+    .neutron .particle { --glow-c: var(--n); background: radial-gradient(circle at 30% 25%, #fff, #fdba74 25%, #fb923c 55%, #9a3412); }
+    .electron-card .particle { --glow-c: var(--e); background: radial-gradient(circle at 30% 25%, #fff, #ff9fb2 25%, #ff4d6d 55%, #9f1239); }
+    .part-card h3 { margin-bottom: 6px; font-size: 21px; color: #fff; }
+    .part-card p { color: var(--mut); font-size: 14.5px; }
+    .tag { display: inline-block; margin-top: 12px; padding: 1px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #06182e; background: var(--glow-c, #6aa8ff); }
+    .proton .tag { background: var(--p); } .neutron .tag { background: var(--n); } .electron-card .tag { background: var(--e); color: #fff; }
 
-    .section-heading {
-      text-align: center;
-      margin-bottom: 32px;
-    }
+    .number-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .number-box { padding: 22px; border-radius: 20px; }
+    .number-box h3 { color: var(--ac2); margin-bottom: 6px; }
+    .formula { direction: ltr; text-align: center; font-size: 21px; padding: 12px; margin-top: 12px; border-radius: 14px; background: #071a33; color: #bceeff; border: 1px solid var(--bd); box-shadow: inset 0 3px 8px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.06); }
 
-    .section-heading small {
-      color: var(--cyan);
-      letter-spacing: 1px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(25px, 4vw, 36px);
-      margin: 7px 0;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      max-width: 700px;
-      margin: auto;
-    }
-
-    .info-panel {
-      background: linear-gradient(145deg, rgba(13, 47, 86, .85), rgba(4, 19, 42, .9));
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 27px;
-      box-shadow: 0 15px 40px #0004, inset 0 0 25px #168fff0b;
-    }
-
-    .parts-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .part-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 25px;
-      transition: .25s;
-      box-shadow: 0 12px 25px #0003;
-    }
-
-    .part-card:hover {
-      transform: translateY(-7px);
-      border-color: var(--cyan);
-      box-shadow: 0 0 25px #008cff33;
-    }
-
-    .particle {
-      width: 65px;
-      height: 65px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      margin-bottom: 15px;
-      font-size: 25px;
-      font-weight: bold;
-      box-shadow: 0 0 22px currentColor;
-    }
-
-    .proton .particle {
-      background: radial-gradient(circle at 30% 25%, #fff, #ff7789 28%, #bd174b 75%);
-      color: #ff607c;
-    }
-
-    .neutron .particle {
-      background: radial-gradient(circle at 30% 25%, #fff, #b6c8dc 28%, #526985 75%);
-      color: #b7d0ed;
-    }
-
-    .electron-card .particle {
-      background: radial-gradient(circle at 30% 25%, #fff, #6deaff 28%, #0875db 75%);
-      color: #34dfff;
-    }
-
-    .part-card h3 {
-      margin-bottom: 8px;
-      font-size: 21px;
-    }
-
-    .part-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .tag {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 4px 11px;
-      border-radius: 20px;
-      background: #087cff22;
-      border: 1px solid var(--line);
-      color: #8bdfff;
-      font-size: 12px;
-    }
-
-    /* عدد اتمی و جرمی */
-    .number-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .number-box {
-      padding: 25px;
-      border-radius: 18px;
-      background: rgba(5, 28, 57, .85);
-      border: 1px solid var(--line);
-    }
-
-    .number-box h3 {
-      color: var(--cyan);
-      margin-bottom: 8px;
-    }
-
-    .formula {
-      direction: ltr;
-      text-align: center;
-      font-size: 22px;
-      padding: 15px;
-      margin-top: 12px;
-      border-radius: 12px;
-      background: #087cff1c;
-      color: #bceeff;
-    }
-
-    /* آزمایشگاه */
-    .lab {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-      align-items: center;
-    }
-
-    .lab-controls {
-      display: grid;
-      gap: 13px;
-    }
-
-    .control-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 15px;
-      background: #071a34;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-    }
-
-    .control-row strong {
-      color: #e8f6ff;
-    }
-
-    .control-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .control-actions button {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1px solid var(--cyan);
-      color: white;
-      background: #0758ad;
-      font-size: 21px;
-      cursor: pointer;
-    }
-
-    .control-actions button:hover {
-      background: #078cff;
-    }
-
-    .count {
-      min-width: 22px;
-      text-align: center;
-      color: var(--cyan);
-      font-weight: bold;
-    }
-
+    /* ---------- آزمایشگاه ---------- */
+    .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center; }
+    .lab-controls { display: grid; gap: 12px; }
+    .control-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: #071a33; border: 1px solid var(--bd); border-radius: 16px; box-shadow: inset 0 3px 8px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.06); }
+    .control-row strong { color: #fff; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 18px; height: 18px; border-radius: 50%; flex: none; box-shadow: inset -3px -4px 5px #0006, inset 2px 2px 3px #fff9, 0 0 10px currentColor; }
+    .dot.p { color: var(--p); background: radial-gradient(circle at 30% 25%, #fff, #7dd3fc 30%, #0369a1 90%); }
+    .dot.w { color: var(--n); background: radial-gradient(circle at 30% 25%, #fff, #fdba74 30%, #9a3412 90%); }
+    .dot.e { color: var(--e); background: radial-gradient(circle at 30% 25%, #fff, #ff9fb2 30%, #9f1239 90%); }
+    .control-actions { display: flex; align-items: center; gap: 10px; }
+    .control-actions button { width: 40px; height: 40px; padding: 0; font-size: 22px; line-height: 1; }
+    .count { min-width: 28px; text-align: center; color: var(--ac2); font-weight: bold; font-size: 20px; }
+    .reset-btn { justify-self: start; }
     .lab-result {
-      text-align: center;
-      padding: 30px 20px;
-      border-radius: 20px;
-      background: radial-gradient(circle at top, #0b3970, #06162d 70%);
-      border: 1px solid var(--line);
+      text-align: center; padding: 22px 16px; border-radius: 20px; border: 1px solid var(--bd);
+      background: radial-gradient(circle at 50% 15%, #15518b, #071c39 65%, #020d20);
+      box-shadow: 0 6px 0 var(--edge), 0 20px 35px #0008, inset 0 0 35px #087cff33; transition: border-color .4s, box-shadow .4s;
     }
+    .lab-result[data-state="pos"] { border-color: var(--bad); box-shadow: 0 6px 0 var(--edge), 0 20px 35px #0008, inset 0 0 35px #ff6b6b33, 0 0 22px #ff6b6b44; }
+    .lab-result[data-state="neg"] { border-color: #58b6ff; box-shadow: 0 6px 0 var(--edge), 0 20px 35px #0008, inset 0 0 35px #087cff55, 0 0 22px #58b6ff55; }
+    .mini { width: min(220px, 100%); margin: 0 auto 4px; }
+    .mini svg { width: 100%; height: auto; }
+    .mo { transform-origin: 120px 120px; animation: spin linear infinite; }
+    .element-symbol { direction: ltr; font: 800 72px Arial, sans-serif; color: #fff; line-height: 1.3; text-shadow: 0 0 22px var(--ac), 0 4px 0 rgba(0,0,0,.5); }
+    .element-symbol.pop { animation: symPop .35s ease; }
+    .element-name { font-size: 21px; color: var(--ac2); margin-bottom: 12px; }
+    .result-line { color: var(--mut); margin: 6px 0; padding: 3px 12px; border-radius: 12px; background: rgba(6,20,44,.6); border: 1px solid rgba(110,170,255,.15); }
+    .result-line.hint { color: #ffd98a; }
+    .result-line.hint[hidden] { display: none; }
 
-    .element-symbol {
-      direction: ltr;
-      font-size: 72px;
-      font-weight: bold;
-      color: white;
-      text-shadow: 0 0 25px #16aaff;
-      line-height: 1.3;
+    /* ---------- آزمون ---------- */
+    .quiz-list { display: grid; gap: 16px; }
+    .question { padding: 18px; border-radius: 18px; transition: border-color .25s; }
+    .question:hover { border-color: #7be8ff; }
+    .question h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
+    .answer { display: flex; width: 100%; justify-content: flex-start; text-align: right; margin-top: 10px; padding: 10px 14px; font-weight: 400; background: linear-gradient(180deg, #143059, #0e2446); border-color: var(--bd); box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 4px 0 #08162c, 0 6px 12px rgba(0,0,0,.3); }
+    .answer:hover { border-color: #7be8ff; filter: brightness(1.15); transform: translateY(-2px); }
+    .answer:active { transform: translateY(3px); box-shadow: 0 1px 0 #08162c; }
+    .answer.correct { border-color: var(--good); background: linear-gradient(180deg, #0f6b4e, #0b543e); box-shadow: 0 4px 0 #04281d, 0 0 18px rgba(52,211,153,.4); }
+    .answer.wrong { border-color: var(--bad); background: linear-gradient(180deg, #7a2f48, #61263b); box-shadow: 0 4px 0 #2d0d18, 0 0 18px rgba(255,107,107,.4); }
+    .answer.correct::after { content: "✓"; margin-inline-start: auto; font-weight: bold; color: #7dffc7; }
+    .answer.wrong::after { content: "✕"; margin-inline-start: auto; font-weight: bold; color: #ffa0ae; }
+    .quiz-progress { height: 6px; margin-top: 20px; border-radius: 6px; background: #06142a; overflow: hidden; box-shadow: inset 0 1px 3px #000; }
+    .quiz-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ac), var(--ac2)); transition: width .5s; box-shadow: 0 0 10px var(--ac2); }
+    .quiz-result { color: var(--ac2); font-size: 19px; font-weight: bold; margin-top: 12px; text-align: center; padding: 10px; border-radius: 14px; background: rgba(6,20,44,.6); border: 1px solid rgba(110,170,255,.15); }
+    .quiz-note { text-align: center; color: var(--mut); margin-top: 8px; }
+    .quiz-note:empty, .quiz-again[hidden] { display: none; }
+    .quiz-again { display: flex; margin: 14px auto 0; }
+
+    /* ---------- پابرگ ---------- */
+    footer { text-align: center; max-width: 1000px; margin: 30px auto; padding: 14px 16px; color: var(--mut); font-size: 14px; border-top: 1px solid var(--bd); }
+    footer b { color: #fff; }
+    footer a { color: var(--ac2); text-decoration: none; }
+    footer p + p { margin-top: 4px; }
+
+    /* ---------- بازگشت به بالا و مشخصات ---------- */
+    #toTop { position: fixed; z-index: 30; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); inset-inline-start: 16px; width: 48px; height: 48px; padding: 0; border-radius: 16px; opacity: 0; visibility: hidden; transform: translateY(14px); }
+    #toTop.on { opacity: 1; visibility: visible; transform: none; }
+    #toTop.on:hover { transform: translateY(-2px); } #toTop.on:active { transform: translateY(3px); }
+    .spec { position: fixed; z-index: 30; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); inset-inline-end: 16px; }
+    .spec-btn { border-radius: 16px; font-size: 14px; }
+    .spec-panel {
+      position: absolute; bottom: calc(100% + 14px); inset-inline-end: 0; width: min(300px, calc(100vw - 32px)); padding: 16px; border-radius: 20px;
+      border: 1px solid var(--bd); background: linear-gradient(160deg, var(--card2), var(--card)); box-shadow: var(--sh), 0 20px 40px #000a, 0 0 24px var(--glow);
+      transform-origin: bottom right; animation: specIn .25s ease; text-align: start;
     }
+    .spec-panel[hidden] { display: none; }
+    .spec-panel h2 { font-size: 19px; color: #fff; margin-bottom: 6px; }
+    .spec-panel h3 { font-size: 14px; color: var(--ac2); margin: 8px 0 4px; }
+    .spec-panel ul { list-style: none; display: grid; gap: 8px; }
+    .spec-panel li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 14px; font-size: 14px; background: #071a33; border: 1px solid var(--bd); box-shadow: inset 0 2px 6px rgba(0,0,0,.4); }
+    .spec-panel li .ic { color: var(--ac2); }
+    .spec-mail { display: block; direction: ltr; text-align: center; padding: 8px 10px; border-radius: 14px; font-size: 14px; color: #bceeff; text-decoration: none; word-break: break-all; background: #071a33; border: 1px solid var(--bd); box-shadow: inset 0 2px 6px rgba(0,0,0,.4); }
+    .spec-mail:hover { color: #fff; border-color: #7be8ff; }
 
-    .element-name {
-      font-size: 21px;
-      color: var(--cyan);
-      margin-bottom: 15px;
-    }
+    /* ---------- بارگذاری و ظاهر شدن نرم ---------- */
+    #ld { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--bg); transition: opacity .5s, visibility .5s; }
+    #ld.off { opacity: 0; visibility: hidden; }
+    .ldw { text-align: center; color: #9fe3ff; font-weight: 600; }
+    .ldw svg { width: 110px; height: 110px; margin: 0 auto 8px; filter: drop-shadow(0 0 16px rgba(34,211,238,.6)); }
+    .ldw g { transform-origin: 50px 50px; animation: spin 1.6s linear infinite; } .ldw g.r { animation-duration: 2.6s; animation-direction: reverse; }
+    .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
 
-    .result-line {
-      color: var(--muted);
-      margin: 5px;
-    }
-
-    .reset-btn {
-      border: 1px solid #6aaeff;
-      border-radius: 25px;
-      background: transparent;
-      color: #bceaff;
-      padding: 9px 18px;
-      margin-top: 18px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    /* آزمون */
-    .quiz-list {
-      display: grid;
-      gap: 18px;
-    }
-
-    .question {
-      padding: 20px;
-      background: #071a34;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-    }
-
-    .question h3 {
-      font-size: 16px;
-      margin-bottom: 12px;
-    }
-
-    .answer {
-      display: block;
-      width: 100%;
-      text-align: right;
-      padding: 10px 13px;
-      margin-top: 8px;
-      border-radius: 10px;
-      border: 1px solid #25466d;
-      background: #0a2445;
-      color: var(--white);
-      font-family: inherit;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .answer:hover {
-      border-color: var(--cyan);
-      background: #0b3765;
-    }
-
-    .answer.correct {
-      border-color: #39df9b;
-      background: #0b543e;
-    }
-
-    .answer.wrong {
-      border-color: #ff7184;
-      background: #61263b;
-    }
-
-    .quiz-result {
-      color: var(--cyan);
-      font-size: 19px;
-      font-weight: bold;
-      margin-top: 20px;
-      text-align: center;
-    }
-
-    /* پابرگ */
-    footer {
-      margin-top: 60px;
-      padding: 30px 0;
-      text-align: center;
-      background: #020a17;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-    }
-
-    footer a {
-      color: var(--cyan);
-      text-decoration: none;
-    }
-
+    /* ---------- واکنش‌گرا ---------- */
     @media (max-width: 800px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding-top: 30px;
-      }
-
-      .hero-content p {
-        margin-right: auto;
-        margin-left: auto;
-      }
-
-      .hero-visual {
-        grid-row: 1;
-        min-height: 330px;
-      }
-
-      .atom-stage {
-        width: min(340px, 85vw);
-      }
-
-      .parts-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .lab {
-        grid-template-columns: 1fr;
-      }
-
-      .features {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .feature:nth-child(2) {
-        border-left: 0;
-      }
-
-      .feature:nth-child(-n+2) {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .nav-links {
-        gap: 10px;
-      }
-
-      .nav-links a:not(.home-link) {
-        display: none;
-      }
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 20px; gap: 6px; }
+      .hero-visual { order: -1; min-height: 350px; }
+      .hero-content h1 { text-align: center; }
+      .hero-content p { margin-right: auto; margin-left: auto; }
+      .atom-stage { --size: min(330px, 84vw); animation-duration: 10s; }
+      .nucleus { transform: scale(.8); }
+      .parts-grid, .lab, .number-grid { grid-template-columns: 1fr; }
+      .part-card:hover { transform: translateY(-4px); }
+      header { border-radius: 0 0 22px 22px; }
     }
+    @media (max-width: 480px) { .info-panel { padding: 16px; } .element-symbol { font-size: 62px; } }
 
-    @media (max-width: 480px) {
-      .brand {
-        font-size: 20px;
-      }
-
-      .hero-content h1 {
-        font-size: 43px;
-      }
-
-      .number-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .info-panel {
-        padding: 17px;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      #fx { display: none; }
+      .atom-stage { transform: rotateX(10deg) rotateY(-12deg); }
+      .electron { transform: rotateX(calc(-1 * var(--x))) rotateZ(calc(-1 * var(--z))); }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 
 <body>
 
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">⚛</span>
-        <span>ATOMIST</span>
-      </a>
+  <a class="skip" href="#lesson">رفتن به محتوای درس</a>
 
-      <nav class="nav-links">
-        <a href="#lesson">درس اتم</a>
-        <a href="#particles">اجزای اتم</a>
-        <a href="#laboratory">آزمایشگاه</a>
-        <a class="home-link" href="index.html">بازگشت به صفحه اصلی</a>
-      </nav>
-    </div>
+  <div id="ld" role="status" aria-label="در حال بارگذاری"><div class="ldw"><svg viewBox="0 0 100 100" aria-hidden="true"><g><ellipse cx="50" cy="50" rx="44" ry="16" fill="none" stroke="#4cb2ff" stroke-width="1.6"/><circle cx="94" cy="50" r="4" fill="#7be8ff"/></g><g class="r"><ellipse cx="50" cy="50" rx="44" ry="16" fill="none" stroke="#4cb2ff" stroke-width="1.6" transform="rotate(60 50 50)"/><circle cx="72" cy="88" r="4" fill="#7be8ff"/></g><circle cx="50" cy="50" r="7" fill="#3b9bff"/></svg>در حال آماده‌سازی</div></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header>
+    <svg class="hbg" viewBox="0 0 260 260" aria-hidden="true"><g><ellipse cx="130" cy="130" rx="120" ry="42" fill="none" stroke="#7bc4ff" stroke-width="1.4"/><circle cx="250" cy="130" r="6" fill="#bfeaff"/></g><g class="r"><ellipse cx="130" cy="130" rx="120" ry="42" fill="none" stroke="#7bc4ff" stroke-width="1.4" transform="rotate(60 130 130)"/><circle cx="70" cy="26" r="6" fill="#bfeaff"/></g><g><ellipse cx="130" cy="130" rx="120" ry="42" fill="none" stroke="#7bc4ff" stroke-width="1.4" transform="rotate(120 130 130)"/><circle cx="70" cy="234" r="6" fill="#bfeaff"/></g><circle cx="130" cy="130" r="12" fill="#5cc8ff"/></svg>
+    <a class="back" href="index.html" aria-label="بازگشت به صفحه اصلی"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span><span class="hide-s">بازگشت به </span>صفحه اصلی</span></a>
+    <button class="sec tt" id="th" aria-label="تغییر تم"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg><span id="thl">آبی تیره‌تر</span></button>
+    <h1>اتم‌شناس</h1>
+    <p>آموزش ساختار اتم</p>
+    <nav class="nav-links" aria-label="ناوبری">
+      <a href="#lesson">درس اتم</a>
+      <a href="#particles">اجزای اتم</a>
+      <a href="#laboratory">آزمایشگاه</a>
+      <a href="#quiz">آزمون</a>
+    </nav>
   </header>
 
   <main>
 
     <!-- معرفی درس -->
     <section class="container hero">
-      <div class="hero-visual">
-        <div class="atom-stage">
-          <div class="atom-glow"></div>
-          <div class="orbit one"><span class="electron"></span></div>
-          <div class="orbit two"><span class="electron"></span></div>
-          <div class="orbit three"><span class="electron"></span></div>
-          <div class="nucleus"></div>
-          <div class="platform"></div>
-        </div>
-      </div>
-
       <div class="hero-content">
         <div class="eyebrow">سفر به دنیای بی‌نهایت کوچک</div>
         <h1>ATOMIST</h1>
@@ -1037,19 +323,50 @@
           ذرات سازنده آن را می‌شناسیم و با یک آزمایشگاه تعاملی اتم می‌سازیم.
         </p>
         <a class="primary-btn" href="#lesson">
-          <span>⚛</span>
-          شروع آموزش ساختار اتم
-          <span>←</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+          <span>شروع آموزش ساختار اتم</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
         </a>
       </div>
-    </section>
 
-    <div class="container features">
-      <div class="feature"><span>◇</span>مدل سه‌بعدی اتم</div>
-      <div class="feature"><span>⚗</span>آزمایشگاه تعاملی</div>
-      <div class="feature"><span>▤</span>آموزش مرحله‌ای</div>
-      <div class="feature"><span>✦</span>یادگیری آسان</div>
-    </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="atom-scene">
+          <div class="atom-stage">
+            <div class="atom-glow"></div>
+            <div class="orbit o1" style="--x:72deg;--z:0deg;--i:0;--d:9s;--dl:0s">
+            <div class="ring"></div>
+            <div class="spin"><div class="pos"><span class="electron"></span></div><div class="pos alt" style="--ph:1"><span class="electron"></span></div></div>
+          </div>
+          <div class="orbit o2" style="--x:72deg;--z:60deg;--i:5%;--d:12s;--dl:-4s">
+            <div class="ring"></div>
+            <div class="spin"><div class="pos"><span class="electron"></span></div></div>
+          </div>
+          <div class="orbit o3" style="--x:72deg;--z:120deg;--i:2%;--d:15s;--dl:-9s">
+            <div class="ring"></div>
+            <div class="spin"><div class="pos"><span class="electron"></span></div></div>
+          </div>
+            <div class="nucleus">
+          <span class="p" style="--x:12px;--y:31px;--z:0px"></span>
+          <span class="n" style="--x:-15px;--y:26px;--z:14px"></span>
+          <span class="p" style="--x:2px;--y:21px;--z:-25px"></span>
+          <span class="n" style="--x:17px;--y:17px;--z:23px"></span>
+          <span class="p" style="--x:-31px;--y:12px;--z:-5px"></span>
+          <span class="n" style="--x:28px;--y:7px;--z:-17px"></span>
+          <span class="p" style="--x:-8px;--y:2px;--z:32px"></span>
+          <span class="n" style="--x:-15px;--y:-2px;--z:-30px"></span>
+          <span class="p" style="--x:31px;--y:-7px;--z:11px"></span>
+          <span class="n" style="--x:-29px;--y:-12px;--z:12px"></span>
+          <span class="p" style="--x:12px;--y:-17px;--z:-26px"></span>
+          <span class="n" style="--x:7px;--y:-21px;--z:24px"></span>
+          <span class="p" style="--x:-18px;--y:-26px;--z:-10px"></span>
+          <span class="n" style="--x:12px;--y:-31px;--z:-2px"></span>
+          <span class="p" style="--x:0px;--y:0px;--z:0px"></span>
+            </div>
+          </div>
+        </div>
+        <div class="platform"></div>
+      </div>
+    </section>
 
     <!-- درس اول -->
     <section class="container lesson-section" id="lesson">
@@ -1152,7 +469,7 @@
       <div class="info-panel lab">
         <div class="lab-controls">
           <div class="control-row">
-            <strong>🔴 پروتون</strong>
+            <strong><i class="dot p"></i>پروتون</strong>
             <div class="control-actions">
               <button onclick="changeParticle('protons',-1)" aria-label="کم کردن پروتون">−</button>
               <span class="count" id="protons">1</span>
@@ -1161,7 +478,7 @@
           </div>
 
           <div class="control-row">
-            <strong>⚪ نوترون</strong>
+            <strong><i class="dot w"></i>نوترون</strong>
             <div class="control-actions">
               <button onclick="changeParticle('neutrons',-1)" aria-label="کم کردن نوترون">−</button>
               <span class="count" id="neutrons">0</span>
@@ -1170,7 +487,7 @@
           </div>
 
           <div class="control-row">
-            <strong>🔵 الکترون</strong>
+            <strong><i class="dot e"></i>الکترون</strong>
             <div class="control-actions">
               <button onclick="changeParticle('electrons',-1)" aria-label="کم کردن الکترون">−</button>
               <span class="count" id="electrons">1</span>
@@ -1181,13 +498,15 @@
           <button class="reset-btn" onclick="resetAtom()">بازنشانی اتم</button>
         </div>
 
-        <div class="lab-result" aria-live="polite">
+        <div class="lab-result" id="labResult" aria-live="polite" data-state="neutral">
+          <div class="mini" id="mini" aria-hidden="true"></div>
           <div class="element-symbol" id="symbol">H</div>
           <div class="element-name" id="elementName">هیدروژن</div>
           <div class="result-line" id="atomicNumber">عدد اتمی: 1</div>
           <div class="result-line" id="massNumber">عدد جرمی: 1</div>
           <div class="result-line" id="charge">بار الکتریکی: 0 (خنثی)</div>
           <div class="result-line" id="atomType">نوع ذره: اتم خنثی</div>
+          <div class="result-line hint" id="labHint" hidden>این ترکیب در جدول آزمایشگاه نیست؛ تعداد پروتون را بین ۱ تا ۲۰ نگه دار.</div>
         </div>
       </div>
     </section>
@@ -1233,19 +552,37 @@
 
         </div>
 
-        <div class="quiz-result" id="quizResult">هنوز به هیچ سؤالی پاسخ نداده‌ای.</div>
+        <div class="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="quizProgress" aria-label="پیشرفت آزمون"><i id="quizBar"></i></div>
+        <div class="quiz-result" id="quizResult" aria-live="polite">هنوز به هیچ سؤالی پاسخ نداده‌ای.</div>
+        <div class="quiz-note" id="quizNote"></div>
+        <button class="reset-btn quiz-again" id="quizAgain" hidden>آزمون دوباره</button>
       </div>
     </section>
 
   </main>
 
   <footer>
-    <div class="container">
-      <div style="font-size:25px;color:#75dfff;font-weight:bold">⚛ ATOMIST</div>
-      <p>با علم، دنیای اطرافمان را بهتر بشناسیم.</p>
-      <p><a href="index.html">بازگشت به صفحه اصلی</a></p>
-    </div>
+    <p>با علم، دنیای اطرافمان را بهتر بشناسیم. · <a href="index.html">بازگشت به صفحه اصلی</a></p>
+    <p>سازنده <b>محمد داوری</b> از استان هرمزگان، شهرستان بندرعباس<br>مرکز پرورش استعدادهای درخشان شهید حقانی (دوره اول متوسطه)</p>
   </footer>
+
+  <button id="toTop" aria-label="بازگشت به بالای صفحه"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+
+  <aside class="spec">
+    <div class="spec-panel" id="specPanel" hidden>
+      <h2>مشخصات</h2>
+      <h3>امکانات سایت</h3>
+      <ul>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg> مدل سه‌بعدی اتم</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg> آزمایشگاه تعاملی</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg> آموزش مرحله‌ای</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> یادگیری آسان</li>
+      </ul>
+      <h3>ایمیل سازنده</h3>
+      <a class="spec-mail" href="mailto:Mohammaddavari1392@gmail.com">Mohammaddavari1392@gmail.com</a>
+    </div>
+    <button class="spec-btn" id="specBtn" aria-expanded="false" aria-controls="specPanel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg> مشخصات</button>
+  </aside>
 
   <script>
     // اطلاعات عناصر از هیدروژن تا کلسیم
@@ -1327,6 +664,8 @@
         charge === 0 ? "نوع ذره: اتم خنثی" :
         charge > 0 ? "نوع ذره: یون مثبت" :
         "نوع ذره: یون منفی";
+
+      drawMini(z, charge);
     }
 
     // آزمون: هر سؤال فقط یک بار امتیاز می‌گیرد
@@ -1360,9 +699,130 @@
             answered === 4
               ? "نتیجه نهایی: " + score + " از 4 پاسخ درست!"
               : "تا اینجا " + score + " پاسخ درست از " + answered + " سؤال.";
+
+          quizUpdate();
         });
       });
     });
+
+    // پنل مشخصات
+    (function () {
+      const btn = document.getElementById("specBtn"), panel = document.getElementById("specPanel");
+      function setOpen(open) { panel.hidden = !open; btn.setAttribute("aria-expanded", open); }
+      btn.addEventListener("click", () => setOpen(panel.hidden));
+      document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+      document.addEventListener("click", e => { if (!e.target.closest(".spec")) setOpen(false); });
+    })();
+
+    // پیش‌نمایش زنده اتم در آزمایشگاه
+    function drawMini(z, charge) {
+      const p = atom.protons, nn = atom.neutrons, total = p + nn;
+      let h = '<svg viewBox="0 0 240 240"><defs>' +
+        '<radialGradient id="mp" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0369a1"/></radialGradient>' +
+        '<radialGradient id="mn" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fdba74"/><stop offset="1" stop-color="#9a3412"/></radialGradient>' +
+        '<radialGradient id="me" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff9fb2"/><stop offset="1" stop-color="#9f1239"/></radialGradient>' +
+        '<radialGradient id="mg"><stop offset="0" stop-color="#4ab8ff" stop-opacity=".55"/><stop offset="1" stop-color="#087cff" stop-opacity="0"/></radialGradient></defs>' +
+        '<circle cx="120" cy="120" r="46" fill="url(#mg)"/>';
+      let left = atom.electrons;
+      [2, 8, 8, 18].forEach((cap, i) => {
+        const m = Math.min(cap, left);
+        if (m <= 0) return;
+        left -= m;
+        const r = 44 + i * 22;
+        h += '<circle cx="120" cy="120" r="' + r + '" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>' +
+          '<g class="mo" style="animation-duration:' + (8 + i * 6) + 's' + (i % 2 ? ';animation-direction:reverse' : '') + '">';
+        for (let j = 0; j < m; j++) {
+          const a = 2 * Math.PI * j / m;
+          h += '<circle cx="' + (120 + r * Math.cos(a)).toFixed(1) + '" cy="' + (120 + r * Math.sin(a)).toFixed(1) + '" r="5" fill="url(#me)"/>';
+        }
+        h += '</g>';
+      });
+      if (total > 0) {
+        const d = Math.min(6.5, 26 / Math.sqrt(total));
+        for (let i = 0; i < total; i++) {
+          const r = d * 1.15 * Math.sqrt(i + .5), a = i * 2.39996, isP = (i * 7) % total < p;
+          h += '<circle cx="' + (120 + r * Math.cos(a)).toFixed(1) + '" cy="' + (120 + r * Math.sin(a)).toFixed(1) + '" r="' + d + '" fill="url(#' + (isP ? "mp" : "mn") + ')"/>';
+        }
+      }
+      document.getElementById("mini").innerHTML = h + "</svg>";
+
+      const box = document.getElementById("labResult");
+      box.dataset.state = charge === 0 ? "neutral" : charge > 0 ? "pos" : "neg";
+      document.getElementById("labHint").hidden = !!elements[z];
+      const s = document.getElementById("symbol");
+      s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop");
+    }
+
+    // پیشرفت و پیام آزمون
+    const quizMsgs = ["دوباره درس را مرور کن و دوباره امتحان کن.", "شروع خوبی است؛ یک بار دیگر بخش اجزای اتم را بخوان.", "نتیجه متوسط است؛ کمی مرور کافی است.", "خیلی خوب! فقط یک مورد مانده تا کامل شوی.", "عالی بود! ساختار اتم را خوب یاد گرفته‌ای."];
+    function quizUpdate() {
+      document.getElementById("quizBar").style.width = (answered / 4 * 100) + "%";
+      document.getElementById("quizProgress").setAttribute("aria-valuenow", answered);
+      const done = answered === 4;
+      document.getElementById("quizNote").textContent = done ? quizMsgs[score] : "";
+      document.getElementById("quizAgain").hidden = !done;
+    }
+    document.getElementById("quizAgain").addEventListener("click", () => {
+      document.querySelectorAll(".question").forEach(q => {
+        delete q.dataset.answered;
+        q.querySelectorAll(".answer").forEach(b => b.classList.remove("correct", "wrong"));
+      });
+      score = 0; answered = 0;
+      document.getElementById("quizResult").textContent = "هنوز به هیچ سؤالی پاسخ نداده‌ای.";
+      quizUpdate();
+    });
+
+    // ظاهر شدن نرم بخش‌ها، برجسته‌کردن منو و دکمه بازگشت به بالا
+    document.documentElement.classList.add("js");
+    if ("IntersectionObserver" in window) {
+      const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { threshold: .12 });
+      document.querySelectorAll(".lesson-section").forEach(s => { s.classList.add("reveal"); rv.observe(s); });
+      const links = document.querySelectorAll('.nav-links a[href^="#"]');
+      const nv = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      }), { rootMargin: "-40% 0px -55% 0px" });
+      links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) nv.observe(s); });
+    } else {
+      document.querySelectorAll(".reveal").forEach(s => s.classList.add("in"));
+    }
+    const toTop = document.getElementById("toTop");
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
+    addEventListener("scroll", () => toTop.classList.toggle("on", scrollY > 600), { passive: true });
+
+    // تم (مشترک با صفحه اصلی)، بارگذاری و ذرات پس‌زمینه
+    const RM = matchMedia("(prefers-reduced-motion:reduce)").matches, root = document.documentElement;
+    function theme(t, save) {
+      root.dataset.theme = t;
+      document.getElementById("thl").textContent = t === "deep" ? "آبی سرمه‌ای" : "آبی تیره‌تر";
+      document.querySelector("meta[name=theme-color]").content = t === "deep" ? "#030b17" : "#071426";
+      if (save) try { localStorage.setItem("atom-theme", t); } catch (x) {}
+    }
+    try { theme(localStorage.getItem("atom-theme") === "deep" ? "deep" : "navy"); } catch (x) { theme("navy"); }
+    document.getElementById("th").onclick = () => theme(root.dataset.theme === "deep" ? "navy" : "deep", 1);
+
+    const ld = document.getElementById("ld"), hideLd = () => { ld.classList.add("off"); setTimeout(() => ld.remove(), 600); };
+    addEventListener("load", () => setTimeout(hideLd, RM ? 0 : 500)); setTimeout(hideLd, 3000);
+
+    (function () {
+      const cv = document.getElementById("fx"); if (RM || !cv.getContext) return;
+      const x = cv.getContext("2d"); let W, H, P = [];
+      function rs() {
+        const r = devicePixelRatio > 1 ? 1.5 : 1; W = cv.width = innerWidth * r; H = cv.height = innerHeight * r;
+        P = Array.from({ length: innerWidth < 600 ? 22 : 42 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 1.6 + .5) * r, vx: (Math.random() - .5) * .25 * r, vy: (Math.random() - .5) * .25 * r, a: Math.random() * .5 + .15 }));
+      }
+      rs(); addEventListener("resize", rs);
+      (function t() {
+        if (!document.hidden) {
+          x.clearRect(0, 0, W, H);
+          for (const p of P) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0) p.x = W; if (p.x > W) p.x = 0; if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+            x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fillStyle = "rgba(120,200,255," + p.a + ")"; x.fill();
+          }
+        }
+        requestAnimationFrame(t);
+      })();
+    })();
 
     updateAtom();
   </script>
