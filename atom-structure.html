@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="آموزش کامل ساختار اتم، پروتون، نوترون، الکترون، عدد اتمی و عدد جرمی همراه با آزمایشگاه تعاملی سه‌بعدی.">
+  <meta name="description" content="درسنامه شناخت اتم‌ها، عناصر و ترکیب‌ها، شکل مولکول‌های آب و متان و گوگرد، پیوندهای شیمیایی و آزمایشگاه تعاملی.">
   <meta name="theme-color" content="#071426">
   <title>آموزش ساختار اتم | ATOMIST</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -263,6 +263,100 @@
     .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
     .js .reveal.in { opacity: 1; transform: none; }
 
+
+    /* ---------- درسنامه تکمیلی: ماده، عنصر و مولکول ---------- */
+    .study-block { margin-top: 20px; }
+    .study-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .study-card { background:linear-gradient(160deg,var(--card2),var(--card)); border:1px solid var(--bd); border-radius:18px; padding:18px; box-shadow:var(--sh); }
+    .study-card h3 { color:var(--ac2); margin:0 0 8px; font-size:19px; }
+    .study-card p,.study-card li { color:var(--mut); font-size:14px; }
+    .study-card ul { margin:8px 0 0; padding-right:20px; }
+    .study-note { border-right:4px solid var(--ac2); background:#0b2948; padding:12px 15px; border-radius:12px; color:#d9efff; margin-top:14px; font-size:14px; }
+    .science-table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    .science-table th,.science-table td { border:1px solid var(--bd); padding:9px; text-align:center; }
+    .science-table th { background:#173b68; color:#eaf6ff; }
+    .science-table td { color:var(--mut); background:#091b33; }
+    .molecule-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .molecule-card { overflow:hidden; background:linear-gradient(160deg,var(--card2),var(--card)); border:1px solid var(--bd); border-radius:20px; padding:16px; box-shadow:var(--sh); }
+    .molecule-card h3 { color:#fff; margin:0; }
+    .molecule-card .formula { margin:4px 0 8px; font-size:18px; }
+    .molecule-card svg { width:100%; height:190px; display:block; margin:4px auto; }
+    .molecule-card p { color:var(--mut); font-size:13.5px; margin:6px 0 0; }
+    .atom-label { font:700 13px Vazirmatn,Tahoma,sans-serif; fill:#fff; }
+    .bond { stroke:#c8e8ff; stroke-width:5; stroke-linecap:round; }
+    .atom-o { fill:#ef5350; stroke:#ffb4ad; stroke-width:2; }
+    .atom-h { fill:#dcecff; stroke:#fff; stroke-width:2; }
+    .atom-c { fill:#4b5563; stroke:#cbd5e1; stroke-width:2; }
+    .atom-s { fill:#eab308; stroke:#fff0a6; stroke-width:2; }
+    .molecule-legend { display:flex; flex-wrap:wrap; gap:12px; color:var(--mut); font-size:12px; margin-top:8px; }
+    .molecule-legend span { display:flex; align-items:center; gap:6px; }
+    .legend-dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
+    .legend-dot.o { background:#ef5350; }.legend-dot.h { background:#dcecff; }.legend-dot.c { background:#4b5563; }.legend-dot.s { background:#eab308; }
+    .section-kicker { color:var(--ac2); font-weight:700; margin:20px 0 10px; }
+    @media(max-width:800px){.study-grid,.molecule-grid{grid-template-columns:1fr}.molecule-card svg{height:170px}}
+
+
+    /* ---------- بازطراحی سه‌بعدی و عمق بصری ---------- */
+    body { background:
+      radial-gradient(ellipse at 15% 12%,rgba(16,119,255,.19),transparent 34%),
+      radial-gradient(ellipse at 88% 38%,rgba(0,221,255,.10),transparent 30%),
+      linear-gradient(145deg,#050e20 0%,#091a33 48%,#030b18 100%); }
+    header { isolation:isolate; box-shadow:0 24px 70px #0009,0 0 55px #167bdf26,inset 0 1px #ffffff22; }
+    header::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.34;
+      background-image:linear-gradient(rgba(111,190,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(111,190,255,.08) 1px,transparent 1px);
+      background-size:34px 34px; mask-image:linear-gradient(to bottom,#000,transparent 85%); }
+    .hero { perspective:1400px; }
+    .hero-visual { filter:drop-shadow(0 28px 34px #00132f99); }
+    .atom-stage { filter:drop-shadow(0 0 26px #168fff55); }
+    .info-panel,.number-box,.part-card,.study-card,.molecule-card,.question {
+      position:relative; isolation:isolate; overflow:hidden;
+      background:linear-gradient(145deg,rgba(26,62,104,.82),rgba(7,24,48,.94));
+      border-color:rgba(105,183,255,.25);
+      box-shadow:0 1px 0 #ffffff17 inset,0 18px 38px #0005,0 5px 0 #020b19;
+      backdrop-filter:blur(12px);
+    }
+    .info-panel::before,.number-box::before,.part-card::before,.study-card::before,.molecule-card::before {
+      content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+      background:linear-gradient(125deg,#ffffff13,transparent 28%,transparent 68%,#28bfff0c);
+    }
+    .part-card,.study-card,.molecule-card { transform-style:preserve-3d; transition:transform .35s ease,border-color .35s,box-shadow .35s; }
+    @media(hover:hover) {
+      .part-card:hover,.study-card:hover,.molecule-card:hover {
+        transform:translateY(-8px) rotateX(3deg) rotateY(-2deg);
+        border-color:#69d8ff;box-shadow:0 1px 0 #ffffff25 inset,0 26px 48px #0008,0 0 28px #168fff30;
+      }
+    }
+    .particle { transform:translateZ(28px); }
+    .molecule-card { perspective:1000px; }
+    .molecule-card svg { filter:drop-shadow(0 12px 12px #0008); transform:rotateX(8deg); }
+    .molecule-card .formula { display:inline-block;padding:4px 12px;border:1px solid #5abaff44;border-radius:999px;background:#06172dcc;box-shadow:inset 0 1px #ffffff18; }
+    .molecule-3d-panel {
+      margin:22px 0 28px;padding:18px;border-radius:26px;position:relative;overflow:hidden;
+      border:1px solid #3b9bff66;background:linear-gradient(145deg,#102f54dd,#061326f5);
+      box-shadow:0 1px 0 #ffffff24 inset,0 24px 60px #0009,0 0 40px #087cff22;
+    }
+    .molecule-3d-panel::before { content:"";position:absolute;inset:-40%;pointer-events:none;
+      background:conic-gradient(from 40deg,transparent,#24c8ff12,transparent,#368bff18,transparent);animation:slowOrbit 22s linear infinite; }
+    @keyframes slowOrbit { to { transform:rotate(360deg); } }
+    .molecule-3d-head { position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px; }
+    .molecule-3d-head h3 { margin:0;color:#fff;font-size:20px; }
+    .molecule-3d-head p { margin:2px 0 0;color:var(--mut);font-size:13px; }
+    .molecule-switches { display:flex;flex-wrap:wrap;gap:8px; }
+    .molecule-switches button { padding:7px 13px;font-size:13px;background:linear-gradient(180deg,#214d7d,#102b4d); }
+    .molecule-switches button[aria-pressed="true"] { color:#032039;background:linear-gradient(180deg,#8beaff,#23a9e7);border-color:#b9f4ff;box-shadow:0 0 18px #25c9ff55,0 3px 0 #07517a; }
+    .molecule-view-wrap { position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px;align-items:stretch; }
+    .molecule-view { min-height:340px;position:relative;overflow:hidden;border-radius:20px;border:1px solid #66bfff38;
+      background:radial-gradient(ellipse at 50% 45%,#174b7a99,transparent 55%),linear-gradient(145deg,#06162c,#020a17); }
+    #molecule3D { display:block;width:100%;height:340px;touch-action:pan-y; }
+    .molecule-view::after { content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff0b,transparent 35%,transparent 75%,#1b8dff0b); }
+    .molecule-view-hint { position:absolute;bottom:10px;left:12px;color:#a8dfff;background:#06172dbb;border:1px solid #4daeff44;padding:4px 9px;border-radius:99px;font-size:11px; }
+    .molecule-facts { position:relative;z-index:1;padding:16px;border:1px solid #4caaff38;border-radius:18px;background:#06172dcc;display:flex;flex-direction:column;justify-content:center; }
+    .molecule-facts strong { color:#8beaff;font-size:24px;direction:ltr;text-align:right; }
+    .molecule-facts h4 { color:#fff;font-size:17px;margin:6px 0; }
+    .molecule-facts p { color:var(--mut);font-size:13px;margin:4px 0; }
+    .molecule-facts .tiny-note { margin-top:12px;padding-top:10px;border-top:1px solid #ffffff1a;color:#8daecc;font-size:11px; }
+    @media(max-width:800px){.molecule-view-wrap{grid-template-columns:1fr}.molecule-facts{min-height:120px}.molecule-view,#molecule3D{min-height:280px;height:280px}}
+
     /* ---------- واکنش‌گرا ---------- */
     @media (max-width: 800px) {
       .hero { grid-template-columns: 1fr; text-align: center; padding-top: 20px; gap: 6px; }
@@ -304,6 +398,8 @@
     <nav class="nav-links" aria-label="ناوبری">
       <a href="#lesson">درس اتم</a>
       <a href="#particles">اجزای اتم</a>
+      <a href="#molecules">شکل مولکول‌ها</a>
+      <a href="#chemical-bonds">پیوندها</a>
       <a href="#laboratory">آزمایشگاه</a>
       <a href="#quiz">آزمون</a>
     </nav>
@@ -455,6 +551,190 @@
           </p>
           <div class="formula">A = protons + neutrons</div>
         </div>
+      </div>
+    </section>
+
+
+    <!-- درسنامه تکمیلی بر پایه جزوه‌های علوم هفتم و نهم -->
+    <section class="container lesson-section" id="matter-basics">
+      <div class="section-heading">
+        <small>LESSON 04 · از اتم تا ماده</small>
+        <h2>اتم‌ها چگونه مواد گوناگون را می‌سازند؟</h2>
+        <p>برای شناخت شکل اتم‌ها و مولکول‌ها، ابتدا باید تفاوت اتم، عنصر، ترکیب و مخلوط را بدانیم.</p>
+      </div>
+      <div class="study-grid">
+        <article class="study-card">
+          <h3>اتم، عنصر و ترکیب</h3>
+          <p><b>اتم:</b> ذره بسیار ریزی که مواد از آن ساخته شده‌اند. اتم‌ها را با مدل‌های علمی نمایش می‌دهیم؛ مدل، تصویر ساده‌شده‌ای از واقعیت است.</p>
+          <p><b>عنصر:</b> ماده خالصی که فقط از یک نوع اتم تشکیل شده است؛ مانند آهن، مس، اکسیژن و گوگرد.</p>
+          <p><b>ترکیب:</b> ماده خالصی که از پیوند شیمیایی اتم‌های متفاوت ساخته شده است؛ مانند آب، متان و کربن‌دی‌اکسید.</p>
+        </article>
+        <article class="study-card">
+          <h3>مواد خالص و مخلوط</h3>
+          <p><b>ماده خالص</b> از یک نوع ذره سازنده تشکیل شده و ویژگی‌های معینی دارد؛ عنصرها و ترکیب‌ها در این گروه‌اند.</p>
+          <p><b>مخلوط</b> از کنار هم قرار گرفتن دو یا چند ماده بدون تشکیل ماده‌ای جدید ساخته می‌شود؛ مانند هوا، شیر، شربت و نفت خام.</p>
+          <div class="study-note">نکته: «عنصر مولکولی» هم ممکن است؛ برای نمونه اکسیژن O₂ و گوگرد S₈ فقط از یک نوع اتم ساخته شده‌اند.</div>
+        </article>
+      </div>
+      <div class="study-card study-block">
+        <h3>سه ذره زیراتمی را مقایسه کن</h3>
+        <table class="science-table">
+          <thead><tr><th>ذره</th><th>بار نسبی</th><th>جرم نسبی تقریبی</th><th>جایگاه</th></tr></thead>
+          <tbody>
+            <tr><td>پروتون (p)</td><td>+۱</td><td>۱ واحد</td><td>هسته</td></tr>
+            <tr><td>نوترون (n)</td><td>۰</td><td>۱ واحد</td><td>هسته</td></tr>
+            <tr><td>الکترون (e)</td><td>−۱</td><td>بسیار ناچیز؛ حدود ۱/۲۰۰۰ پروتون</td><td>اطراف هسته</td></tr>
+          </tbody>
+        </table>
+        <div class="study-note">در اتم خنثی تعداد پروتون و الکترون برابر است. تقریباً تمام جرم اتم در هسته قرار دارد؛ اندازه هسته در مقایسه با اندازه کل اتم بسیار کوچک است.</div>
+      </div>
+    </section>
+
+    <section class="container lesson-section" id="atom-details">
+      <div class="section-heading">
+        <small>LESSON 05 · عددها و بارها</small>
+        <h2>عدد اتمی، عدد جرمی، ایزوتوپ و یون</h2>
+        <p>تعداد پروتون‌ها هویت عنصر را تعیین می‌کند؛ تغییر تعداد نوترون یا الکترون معنای متفاوتی دارد.</p>
+      </div>
+      <div class="study-grid">
+        <article class="study-card">
+          <h3>عدد اتمی و عدد جرمی</h3>
+          <p>عدد اتمی (Z) برابر تعداد پروتون‌های هسته است. در اتم خنثی، همین عدد تعداد الکترون‌ها را نیز مشخص می‌کند.</p>
+          <p>عدد جرمی (A) مجموع پروتون‌ها و نوترون‌های هسته است.</p>
+          <div class="formula">Z = p &nbsp;&nbsp; | &nbsp;&nbsp; A = p + n</div>
+        </article>
+        <article class="study-card">
+          <h3>ایزوتوپ‌ها</h3>
+          <p>اتم‌های یک عنصر تعداد پروتون یکسان دارند، اما ممکن است تعداد نوترون‌های آن‌ها متفاوت باشد. به این اتم‌ها ایزوتوپ می‌گویند.</p>
+          <p>پس تغییر نوترون، عدد اتمی و نام عنصر را عوض نمی‌کند؛ اما عدد جرمی را تغییر می‌دهد.</p>
+        </article>
+        <article class="study-card">
+          <h3>یون مثبت و منفی</h3>
+          <p>اگر اتم الکترون از دست بدهد، تعداد پروتون‌ها از الکترون‌ها بیشتر و ذره دارای بار مثبت (کاتیون) می‌شود.</p>
+          <p>اگر اتم الکترون بگیرد، بار خالص آن منفی (آنیون) می‌شود. در هر دو حالت تعداد پروتون‌ها و در نتیجه نوع عنصر ثابت می‌ماند.</p>
+        </article>
+        <article class="study-card">
+          <h3>نماد شیمیایی عنصر</h3>
+          <p>هر عنصر نمادی یک یا دو حرفی دارد؛ مانند H برای هیدروژن، O برای اکسیژن و Na برای سدیم. حرف اول بزرگ و حرف دوم، در صورت وجود، کوچک نوشته می‌شود.</p>
+          <div class="study-note">اشتباه رایج: در اتم خنثی تعداد الکترون‌ها با پروتون‌ها برابر است، نه با نوترون‌ها.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container lesson-section" id="molecules">
+      <div class="section-heading">
+        <small>LESSON 06 · شکل مولکول‌ها</small>
+        <h2>مولکول‌های مهم و مدل سه‌بعدی آن‌ها</h2>
+        <p>در مدل‌های زیر، هر کره یک اتم و هر میله یک پیوند اشتراکی را نشان می‌دهد. این شکل‌ها مدل آموزشی‌اند و اندازه‌ها واقعی نیستند.</p>
+      </div>
+      <div class="molecule-3d-panel">
+        <div class="molecule-3d-head">
+          <div><h3>آزمایشگاه سه‌بعدی مولکول‌ها</h3><p>مدل را با ماوس یا انگشت بچرخان و از زاویه‌های مختلف بررسی کن.</p></div>
+          <div class="molecule-switches" role="group" aria-label="انتخاب مولکول">
+            <button type="button" data-molecule="water" aria-pressed="true">آب</button>
+            <button type="button" data-molecule="methane" aria-pressed="false">متان</button>
+            <button type="button" data-molecule="co2" aria-pressed="false">کربن‌دی‌اکسید</button>
+            <button type="button" data-molecule="sulfur" aria-pressed="false">گوگرد</button>
+          </div>
+        </div>
+        <div class="molecule-view-wrap">
+          <div class="molecule-view">
+            <canvas id="molecule3D" aria-label="مدل سه‌بعدی قابل چرخش مولکول"></canvas>
+            <span class="molecule-view-hint">برای چرخش بکش · برای بزرگ‌نمایی اسکرول کن</span>
+          </div>
+          <aside class="molecule-facts" aria-live="polite">
+            <strong id="molFormula">H₂O</strong>
+            <h4 id="molTitle">مولکول آب</h4>
+            <p id="molDescription">یک اتم اکسیژن و دو اتم هیدروژن با آرایش خمیده.</p>
+            <p id="molGeometry">هندسه: خمیده</p>
+            <div class="tiny-note">رنگ کره‌ها نوع اتم را نشان می‌دهد؛ فاصله‌ها و اندازه‌ها برای آموزش ساده‌سازی شده‌اند.</div>
+          </aside>
+        </div>
+      </div>
+      <div class="molecule-grid">
+        <article class="molecule-card">
+          <h3>آب · H₂O</h3><div class="formula">۲ هیدروژن + ۱ اکسیژن</div>
+          <svg viewBox="0 0 320 190" role="img" aria-label="مدل خمیده مولکول آب با یک اکسیژن و دو هیدروژن">
+            <path class="bond" d="M145 105 L85 55 M175 105 L235 55"/>
+            <circle class="atom-o" cx="160" cy="112" r="34"/><circle class="atom-h" cx="76" cy="48" r="22"/><circle class="atom-h" cx="244" cy="48" r="22"/>
+            <text class="atom-label" x="160" y="117" text-anchor="middle">O</text><text x="76" y="53" text-anchor="middle" fill="#13243b" font-size="14" font-weight="bold">H</text><text x="244" y="53" text-anchor="middle" fill="#13243b" font-size="14" font-weight="bold">H</text>
+            <path d="M113 70 Q160 35 207 70" fill="none" stroke="#7be8ff" stroke-dasharray="4 5" stroke-width="2"/><text x="160" y="25" text-anchor="middle" fill="#9fdfff" font-size="12">شکل خمیده</text>
+          </svg>
+          <p>اکسیژن با دو پیوند اشتراکی به دو اتم هیدروژن متصل است. مولکول آب شکل خطی ندارد و خمیده است.</p>
+        </article>
+        <article class="molecule-card">
+          <h3>متان · CH₄</h3><div class="formula">۱ کربن + ۴ هیدروژن</div>
+          <svg viewBox="0 0 320 190" role="img" aria-label="مدل ساده فضایی مولکول متان با کربن مرکزی و چهار هیدروژن">
+            <path class="bond" d="M160 95 L160 25 M160 95 L65 135 M160 95 L255 135 M160 95 L160 165"/>
+            <circle class="atom-c" cx="160" cy="95" r="29"/><text class="atom-label" x="160" y="100" text-anchor="middle">C</text>
+            <circle class="atom-h" cx="160" cy="22" r="18"/><circle class="atom-h" cx="60" cy="139" r="18"/><circle class="atom-h" cx="260" cy="139" r="18"/><circle class="atom-h" cx="160" cy="169" r="18"/>
+            <g fill="#13243b" font-size="13" font-weight="bold" text-anchor="middle"><text x="160" y="27">H</text><text x="60" y="144">H</text><text x="260" y="144">H</text><text x="160" y="174">H</text></g>
+            <text x="160" y="12" text-anchor="middle" fill="#9fdfff" font-size="10">نمایش دوبعدیِ ساده‌شده</text>
+          </svg>
+          <p>چهار اتم هیدروژن پیرامون کربن قرار می‌گیرند. آرایش واقعی پیوندها در فضا چهاروجهی است؛ شکل بالا فقط شماتیک است.</p>
+        </article>
+        <article class="molecule-card">
+          <h3>کربن‌دی‌اکسید · CO₂</h3><div class="formula">۱ کربن + ۲ اکسیژن</div>
+          <svg viewBox="0 0 320 190" role="img" aria-label="مدل خطی کربن دی اکسید O=C=O با دو پیوند دوگانه">
+            <path class="bond" d="M84 88 H126 M84 101 H126 M194 88 H236 M194 101 H236"/>
+            <circle class="atom-o" cx="62" cy="95" r="30"/><circle class="atom-c" cx="160" cy="95" r="30"/><circle class="atom-o" cx="258" cy="95" r="30"/>
+            <text class="atom-label" x="62" y="100" text-anchor="middle">O</text><text class="atom-label" x="160" y="100" text-anchor="middle">C</text><text class="atom-label" x="258" y="100" text-anchor="middle">O</text>
+            <text x="160" y="157" text-anchor="middle" fill="#9fdfff" font-size="13">O = C = O · خطی</text>
+          </svg>
+          <p>کربن در مرکز و دو اکسیژن در دو سوی آن قرار دارند. مولکول خطی است و میان کربن و هر اکسیژن پیوند دوگانه وجود دارد.</p>
+        </article>
+        <article class="molecule-card">
+          <h3>گوگرد مولکولی · S₈</h3><div class="formula">۸ اتم گوگرد</div>
+          <svg viewBox="0 0 320 190" role="img" aria-label="نمای شماتیک حلقه هشت اتمی گوگرد">
+            <path d="M160 30 L218 50 L248 95 L218 140 L160 160 L102 140 L72 95 L102 50 Z" fill="none" stroke="#facc15" stroke-width="5" stroke-linejoin="round" opacity=".8"/>
+            <g class="atom-s"><circle cx="160" cy="30" r="18"/><circle cx="218" cy="50" r="18"/><circle cx="248" cy="95" r="18"/><circle cx="218" cy="140" r="18"/><circle cx="160" cy="160" r="18"/><circle cx="102" cy="140" r="18"/><circle cx="72" cy="95" r="18"/><circle cx="102" cy="50" r="18"/></g>
+            <g class="atom-label" text-anchor="middle"><text x="160" y="35">S</text><text x="218" y="55">S</text><text x="248" y="100">S</text><text x="218" y="145">S</text><text x="160" y="165">S</text><text x="102" y="145">S</text><text x="72" y="100">S</text><text x="102" y="55">S</text></g>
+          </svg>
+          <p>گوگرد می‌تواند به صورت مولکول هشت‌اتمی S₈ دیده شود. در این نمایش آموزشی، هشت اتم به شکل حلقه نشان داده شده‌اند.</p>
+        </article>
+      </div>
+      <div class="molecule-legend"><span><i class="legend-dot o"></i> اکسیژن</span><span><i class="legend-dot h"></i> هیدروژن</span><span><i class="legend-dot c"></i> کربن</span><span><i class="legend-dot s"></i> گوگرد</span></div>
+    </section>
+
+    <section class="container lesson-section" id="chemical-bonds">
+      <div class="section-heading">
+        <small>LESSON 07 · رفتار اتم‌ها با یکدیگر</small>
+        <h2>پیوندهای شیمیایی؛ اشتراک یا انتقال الکترون</h2>
+        <p>اتم‌ها می‌توانند با پیوندهای متفاوت کنار هم قرار بگیرند و مولکول‌ها یا ترکیب‌های یونی بسازند.</p>
+      </div>
+      <div class="study-grid">
+        <article class="study-card">
+          <h3>پیوند کووالانسی (اشتراکی)</h3>
+          <p>در این پیوند، اتم‌ها یک یا چند جفت الکترون را به اشتراک می‌گذارند؛ معمولاً میان نافلزها رخ می‌دهد. آب، متان و کربن‌دی‌اکسید نمونه‌هایی از ترکیب‌های مولکولی‌اند.</p>
+          <p>پیوند یگانه یک جفت الکترون، پیوند دوگانه دو جفت و پیوند سه‌گانه سه جفت الکترون اشتراکی دارد.</p>
+        </article>
+        <article class="study-card">
+          <h3>پیوند یونی</h3>
+          <p>در پیوند یونی، الکترون از اتمی به اتم دیگر منتقل می‌شود و یون‌های مثبت و منفی به وجود می‌آیند. جاذبه میان این یون‌ها، پیوند یونی را ایجاد می‌کند.</p>
+          <p>نمک خوراکی (سدیم کلرید، NaCl) نمونه‌ای از ترکیب یونی است؛ ذره‌های سازنده آن یون‌اند، نه مولکول‌های جداگانه NaCl.</p>
+        </article>
+      </div>
+      <div class="study-card study-block">
+        <h3>مقایسه ترکیب‌های مولکولی و یونی</h3>
+        <table class="science-table"><thead><tr><th>ویژگی</th><th>ترکیب مولکولی</th><th>ترکیب یونی</th></tr></thead><tbody>
+          <tr><td>ذره سازنده</td><td>مولکول</td><td>یون مثبت و منفی</td></tr>
+          <tr><td>چگونگی تشکیل</td><td>اشتراک الکترون</td><td>انتقال الکترون و جاذبه یون‌ها</td></tr>
+          <tr><td>نمونه</td><td>آب، شکر، متان</td><td>سدیم کلرید</td></tr>
+          <tr><td>رسانایی محلول آبی</td><td>معمولاً رسانایی کمی دارند یا نارسانا هستند</td><td>در صورت حل شدن و وجود یون‌های متحرک، محلول رساناست</td></tr>
+        </tbody></table>
+        <div class="study-note">نمونه واکنش تشکیل نمک: سدیم با از دست دادن الکترون به یون مثبت و کلر با گرفتن الکترون به یون منفی تبدیل می‌شود؛ سپس یون‌ها یکدیگر را جذب می‌کنند.</div>
+      </div>
+    </section>
+
+    <section class="container lesson-section" id="matter-states">
+      <div class="section-heading"><small>LESSON 08 · ماده در اطراف ما</small><h2>حالت‌های ماده و آرایش ذرات</h2><p>فاصله و آرایش ذرات، بسیاری از ویژگی‌های فیزیکی ماده را توضیح می‌دهد.</p></div>
+      <div class="study-card">
+        <table class="science-table"><thead><tr><th>حالت</th><th>آرایش و فاصله ذرات</th><th>شکل و حجم</th><th>تراکم‌پذیری</th></tr></thead><tbody>
+          <tr><td>جامد</td><td>ذرات بسیار نزدیک و منظم یا تقریباً ثابت</td><td>شکل و حجم معین</td><td>بسیار کم</td></tr>
+          <tr><td>مایع</td><td>ذرات نزدیک‌اند و می‌توانند روی هم بلغزند</td><td>شکل ظرف، حجم معین</td><td>بسیار کم</td></tr>
+          <tr><td>گاز</td><td>ذرات دور از هم و در حرکت آزادانه‌اند</td><td>شکل و حجم ظرف را می‌گیرد</td><td>زیاد</td></tr>
+        </tbody></table>
+        <div class="study-note">با گرم شدن ماده، حرکت ذرات بیشتر می‌شود و معمولاً فاصله آن‌ها افزایش می‌یابد (انبساط). گازها معمولاً از مایعات و جامدات بیشتر منبسط می‌شوند.</div>
       </div>
     </section>
 
@@ -825,6 +1105,87 @@
     })();
 
     updateAtom();
+  </script>
+
+
+  <script type="module">
+    // نمایشگر سه‌بعدی مولکول‌ها با Three.js
+    const canvas = document.getElementById('molecule3D');
+    if (canvas) {
+      try {
+        const THREE = await import('https://esm.sh/three@0.160.0');
+        const { OrbitControls } = await import('https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.Fog(0x061326, 8, 18);
+        const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+        camera.position.set(0, 1.4, 7.5);
+        const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+        renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.35;
+        const controls = new OrbitControls(camera,renderer.domElement);
+        controls.enableDamping = true; controls.dampingFactor = .06;
+        controls.autoRotate = true; controls.autoRotateSpeed = .8;
+        controls.minDistance = 3.2; controls.maxDistance = 12;
+        scene.add(new THREE.AmbientLight(0x9bcfff,1.35));
+        const key = new THREE.PointLight(0x62caff,85,30); key.position.set(4,5,6); scene.add(key);
+        const rim = new THREE.PointLight(0x267dff,55,25); rim.position.set(-5,-2,-4); scene.add(rim);
+        const group = new THREE.Group(); scene.add(group);
+        const mat = {
+          H:new THREE.MeshPhysicalMaterial({color:0xe9f5ff,metalness:.12,roughness:.22,clearcoat:1}),
+          O:new THREE.MeshPhysicalMaterial({color:0xf05252,metalness:.08,roughness:.2,clearcoat:1}),
+          C:new THREE.MeshPhysicalMaterial({color:0x46566d,metalness:.28,roughness:.25,clearcoat:.8}),
+          S:new THREE.MeshPhysicalMaterial({color:0xf2c51c,metalness:.24,roughness:.22,clearcoat:1})
+        };
+        const sphereGeo = new THREE.SphereGeometry(1,48,32);
+        function atom(type,pos,r) {
+          const mesh = new THREE.Mesh(sphereGeo,mat[type]);
+          mesh.position.set(...pos); mesh.scale.setScalar(r);
+          mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh);
+          const glow = new THREE.Mesh(new THREE.SphereGeometry(r*1.22,24,16),new THREE.MeshBasicMaterial({color:type==='O'?0xff5656:type==='S'?0xffd52c:type==='C'?0x7da4d4:0xb8e6ff,transparent:true,opacity:.09,side:THREE.BackSide}));
+          glow.position.copy(mesh.position); group.add(glow);
+        }
+        function bond(a,b,r=.075) {
+          const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),dir=new THREE.Vector3().subVectors(end,start);
+          const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,dir.length(),20),new THREE.MeshStandardMaterial({color:0xa9d9ff,metalness:.55,roughness:.24}));
+          mesh.position.copy(start).add(end).multiplyScalar(.5);
+          mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize()); group.add(mesh);
+        }
+        const data = {
+          water:{formula:'H₂O',title:'مولکول آب',desc:'یک اتم اکسیژن و دو اتم هیدروژن با آرایش خمیده.',geo:'هندسه: خمیده',atoms:[['O',[0,0,0],.58],['H',[-.78,.58,0],.36],['H',[.78,.58,0],.36]],bonds:[[0,1],[0,2]]},
+          methane:{formula:'CH₄',title:'مولکول متان',desc:'یک اتم کربن در مرکز و چهار اتم هیدروژن در اطراف آن.',geo:'هندسه: چهاروجهی',atoms:[['C',[0,0,0],.52],['H',[1,1,1],.32],['H',[-1,-1,1],.32],['H',[-1,1,-1],.32],['H',[1,-1,-1],.32]],bonds:[[0,1],[0,2],[0,3],[0,4]]},
+          co2:{formula:'CO₂',title:'مولکول کربن‌دی‌اکسید',desc:'یک اتم کربن میان دو اتم اکسیژن در یک راستا قرار گرفته است.',geo:'هندسه: خطی',atoms:[['O',[-1.35,0,0],.48],['C',[0,0,0],.42],['O',[1.35,0,0],.48]],bonds:[[0,1],[1,2]]},
+          sulfur:{formula:'S₈',title:'مولکول گوگرد',desc:'هشت اتم گوگرد در یک حلقه چین‌خورده سه‌بعدی به هم متصل‌اند.',geo:'هندسه: حلقه چین‌خورده',atoms:Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return ['S',[1.48*Math.cos(a),.34*Math.sin(2*a),1.48*Math.sin(a)],.34]}),bonds:Array.from({length:8},(_,i)=>[i,(i+1)%8])}
+        };
+        let current='water';
+        function showMolecule(name) {
+          current=name; group.clear();
+          const d=data[name], positions=d.atoms.map(a=>a[1]);
+          d.bonds.forEach(([i,j])=>bond(positions[i],positions[j],name==='co2'?.065:.075));
+          d.atoms.forEach(([t,p,r])=>atom(t,p,r));
+          document.getElementById('molFormula').textContent=d.formula;
+          document.getElementById('molTitle').textContent=d.title;
+          document.getElementById('molDescription').textContent=d.desc;
+          document.getElementById('molGeometry').textContent=d.geo;
+          document.querySelectorAll('[data-molecule]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.molecule===name)));
+          group.rotation.set(.16,.28,0);
+        }
+        document.querySelectorAll('[data-molecule]').forEach(b=>b.addEventListener('click',()=>showMolecule(b.dataset.molecule)));
+        showMolecule(current);
+        function resize(){
+          const w=canvas.clientWidth||600,h=canvas.clientHeight||340;
+          renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+        }
+        new ResizeObserver(resize).observe(canvas.parentElement); resize();
+        const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if(reduced) controls.autoRotate=false;
+        renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)});
+      } catch(err) {
+        const wrap=canvas.closest('.molecule-view');
+        if(wrap){wrap.innerHTML='<div style="height:100%;min-height:280px;display:grid;place-items:center;padding:24px;text-align:center;color:#b9dcf5">برای نمایش مدل سه‌بعدی، اتصال اینترنت و پشتیبانی مرورگر از WebGL لازم است. شکل‌های آموزشی پایین صفحه همچنان قابل مشاهده‌اند.</div>';}
+      }
+    }
   </script>
 
 </body>
