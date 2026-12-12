@@ -162,6 +162,24 @@ footer b{color:#fff}
 .o{transform-origin:150px 150px;animation:spin linear infinite}
 @media(max-width:560px){.big{gap:12px}.sym{width:92px;height:92px;font-size:44px}.big h2{font-size:23px}.grid{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:7px}.t b{font-size:21px}.t span{font-size:10px}.bar>*{flex:1 1 100%}.bar button{width:100%}.qr em{min-width:70px;font-size:13px}.dh button{padding:7px 10px}header{border-radius:0 0 22px 22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#fx{display:none}}
+
+/* لینک برجسته‌ی آموزش ساختار اتم در ابتدای صفحه */
+.atomist-entry{position:relative;z-index:1;display:flex;justify-content:center;max-width:1000px;margin:16px auto 4px;padding:0 12px}
+.atomist-entry a{display:flex;align-items:center;justify-content:center;gap:14px;width:min(100%,720px);padding:14px 20px;border-radius:18px;text-decoration:none;color:#fff;
+background:linear-gradient(110deg,#087eae 0%,#1762bd 48%,#254b9c 100%);border:1px solid rgba(123,232,255,.65);
+box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 5px 0 #092d63,0 12px 24px rgba(0,10,40,.42),0 0 24px rgba(34,211,238,.16);
+transition:transform .15s,border-color .2s,filter .2s;-webkit-tap-highlight-color:transparent}
+.atomist-entry a:hover{transform:translateY(-2px);filter:brightness(1.12);border-color:#b9f4ff}
+.atomist-entry a:active{transform:translateY(3px)}
+.atomist-entry .ic{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.atomist-entry .ic:first-child{color:#a5f3fc;width:30px;height:30px}
+.atomist-entry .entry-copy{display:flex;flex-direction:column;gap:1px;flex:1;text-align:right;line-height:1.6}
+.atomist-entry strong{font-size:17px;font-weight:800}
+.atomist-entry small{font-size:12px;color:#d7efff}
+.atomist-entry .entry-arrow{opacity:.9}
+.atomist-entry a:focus-visible{outline:3px solid #7be8ff;outline-offset:3px}
+@media(max-width:480px){.atomist-entry{margin-top:12px}.atomist-entry a{padding:12px 14px;gap:10px}.atomist-entry strong{font-size:15px}.atomist-entry small{font-size:11px}.atomist-entry .ic:first-child{width:25px;height:25px}}
+@media(prefers-reduced-motion:reduce){.atomist-entry a{transition:none}}
 </style>
 </head>
 <body>
@@ -172,6 +190,13 @@ footer b{color:#fff}
 <button class="sec tt" id="th" aria-label="تغییر تم"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg><span id="thl">آبی تیره‌تر</span></button>
 <h1>اتم‌شناس</h1><p>آشنایی با ۱۱۸ عنصر جدول تناوبی (مندلیف)</p>
 </header>
+<div class="atomist-entry">
+  <a href="atom-structure.html" aria-label="ورود به آموزش ساختار اتم">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+    <span class="entry-copy"><strong>آموزش ساختار اتم</strong><small>یادگیری ساده و تعاملی دنیای اتم‌ها</small></span>
+    <svg class="ic entry-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+  </a>
+</div>
 <main>
 <div class="card">
 <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>اتم چیست؟</h2>
@@ -959,29 +984,5 @@ rs();addEventListener('resize',rs);
 (function t(){if(!document.hidden){x.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle='rgba(120,200,255,'+p.a+')';x.fill()}}requestAnimationFrame(t)})()})();
 </script>
    
-<div class="atomist-entry">
-  <a href="atom-structure.html">
-    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
-    <span>آموزش ساختار اتم چیست؟</span>
-    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
-  </a>
-</div>
-
-<style>
-.atomist-entry{position:relative;z-index:1;display:flex;justify-content:center;max-width:1000px;margin:18px auto 30px;padding:0 12px}
-.atomist-entry a{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:8px 16px 8px 12px;border-radius:14px;text-decoration:none;
-font:600 14.5px/1.8 Vazirmatn,Tahoma,sans-serif;color:var(--fg,#eaf3ff);
-background:linear-gradient(180deg,#143059,#0e2446);border:1px solid var(--bd,#25477a);
-box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 3px 0 #08162c,0 6px 12px rgba(0,0,0,.3);
-transition:transform .12s,border-color .2s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
-.atomist-entry .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.atomist-entry .ic:first-child{color:var(--ac2,#22d3ee)}
-.atomist-entry .ic:last-child{opacity:.7;transition:transform .2s,opacity .2s}
-.atomist-entry a:hover{transform:translateY(-2px);border-color:#7be8ff}
-.atomist-entry a:hover .ic:last-child{opacity:1;transform:translateX(-3px)}
-.atomist-entry a:active{transform:translateY(2px);box-shadow:0 1px 0 #08162c}
-.atomist-entry a:focus-visible{outline:3px solid #7be8ff;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.atomist-entry a,.atomist-entry .ic{transition:none}}
-</style>
 </body>
 </html>
